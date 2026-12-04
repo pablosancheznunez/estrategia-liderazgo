@@ -10,6 +10,9 @@ project:
   - moodle
   - sw.js
 book:
+  repo-url: https://github.com/pablosancheznunez/estrategia-liderazgo
+  repo-branch: main
+  repo-actions: [edit, issue, source]
   title: Estrategia y liderazgo en la investigación
   subtitle: Planificar una carrera, dirigir equipos y gestionar proyectos científicos
   author:
@@ -45,6 +48,8 @@ book:
     - 04-equipos.qmd
     - 05-proyectos.qmd
     - 06-decidir.qmd
+    - 07-financiacion.qmd
+    - 08-mentoria.qmd
   appendices:
   - 90-herramientas.qmd
   - 94-laboratorio.qmd
@@ -54,6 +59,7 @@ lang: es
 crossref:
   chapters: false
 filters:
+- ficha.lua
 - webex
 - interactivos
 - glosario.lua
@@ -84,5 +90,6 @@ format:
     include-in-header:
     - laboratorio.html
     include-after-body:
+    - interfaz.html
     - accesibilidad.html
     - progreso.html

@@ -157,6 +157,12 @@ digraph {
 Al inicio del proyecto, con revisión en momentos clave, y siempre por escrito.
 :::
 
+**Intermedio.** Asigna roles CRediT a una doctoranda que diseñó el estudio, recogió los datos e hizo el análisis, y a su directora, que consiguió la financiación y revisó el manuscrito.
+
+::: {.webex-solution boton="Ver solución"}
+Doctoranda: conceptualización, metodología, investigación, análisis formal y redacción del borrador original. Directora: obtención de financiación, supervisión y redacción (revisión y edición). Conviene acordarlo al empezar el artículo.
+:::
+
 **Avanzado.** Redacta un acuerdo de autoría para un artículo en curso con la taxonomía CRediT.
 
 ::: {.webex-solution boton="Ver solución"}

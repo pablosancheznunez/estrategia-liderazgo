@@ -1,0 +1,234 @@
+---
+engine: markdown
+---
+
+# Capítulo 8. Mentoría y dirección de investigadores en formación {#sec-cap8}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Reconocer distintos enfoques de supervisión y elegir el adecuado para cada etapa.
+- Acordar expectativas por escrito al comienzo de una relación de dirección o mentoría.
+- Dar retroalimentación concreta y útil con el modelo situación-comportamiento-impacto.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Mentoría](92-glosario.qmd#gl-mentoria) · [Enfoques de supervisión](92-glosario.qmd#gl-supervision) · [Acuerdo de expectativas](92-glosario.qmd#gl-expectativas) · [Modelo SCI](92-glosario.qmd#gl-sci) · [Red de mentores](92-glosario.qmd#gl-red-mentores)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Lee, A. (2008). [How are doctoral students supervised? Concepts of doctoral research supervision](https://doi.org/10.1080/03075070802049202). *Studies in Higher Education*, 33(3), 267-281.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @levecque2017 — Organización del trabajo y salud mental en el doctorado: por qué la dirección importa.
+
+## 1. Cinco formas de dirigir
+
+@lee2008 entrevistó a directores de tesis y encontró **cinco enfoques** que conviven, en distinta proporción, en cada relación de supervisión:
+
+| Enfoque | Qué hace quien dirige | Riesgo si es el único |
+|---|---|---|
+| **Funcional** | Planifica, fija hitos, controla plazos | La tesis avanza, pero la persona no aprende a investigar sola |
+| **Enculturación** | Integra en la comunidad: congresos, redes, normas del área | Reproducir la cultura del grupo sin cuestionarla |
+| **Pensamiento crítico** | Pregunta, desafía argumentos, pide justificaciones | Desgaste si no hay apoyo emocional |
+| **Emancipación** | Fomenta la autonomía y el desarrollo personal | Sensación de abandono al principio |
+| **Desarrollo de la relación** | Cuida la confianza, la motivación y el bienestar | Evitar conversaciones difíciles para no dañar la relación |
+
+: Enfoques de supervisión según Lee (2008) {#tbl-e8-enfoques}
+
+No hay un enfoque correcto: la clave es **equilibrarlos según la etapa**. Al principio pesa más lo funcional y la enculturación; al final, el pensamiento crítico y la emancipación. Como en el liderazgo situacional del capítulo 3, la dirección se adapta a la autonomía de la persona.
+
+```{dot}
+//| label: fig-e8-etapas
+//| fig-cap: "El peso de cada enfoque cambia a lo largo del doctorado."
+//| fig-alt: "Tres etapas del doctorado de izquierda a derecha: inicio, con más peso en lo funcional y la enculturación; desarrollo, con más pensamiento crítico; y final, con más emancipación. La relación de confianza aparece como base de todas."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=11];
+  edge [color="#45433f", fontname="Helvetica", fontsize=10];
+  a [label="Inicio\nfuncional + enculturación"]; b [label="Desarrollo\npensamiento crítico"]; c [label="Final\nemancipación", fillcolor="#eaf6ef"];
+  r [label="Relación de confianza (en todas las etapas)", fillcolor="#fff7e0"];
+  a -> b -> c; r -> a [style=dashed]; r -> b [style=dashed]; r -> c [style=dashed];
+}
+```
+
+## 2. Acordar expectativas desde el principio
+
+Muchos conflictos de dirección nacen de expectativas que nunca se dijeron en voz alta. Un **acuerdo de expectativas** (una o dos páginas, revisado cada año) evita malentendidos. Temas que conviene acordar:
+
+- **Reuniones**: frecuencia, duración, quién prepara el orden del día y quién toma notas.
+- **Comunicación**: canal (correo, mensajería), tiempo razonable de respuesta, disponibilidad en vacaciones.
+- **Retroalimentación sobre textos**: cuánto tiempo antes enviar un borrador y en cuánto tiempo se devuelve.
+- **Autoría**: criterios (por ejemplo, CRediT) y orden en los artículos de la tesis.
+- **Formación y carrera**: congresos, estancias, docencia, objetivos profesionales.
+- **Bienestar**: horarios, vacaciones y qué hacer si hay dificultades personales.
+
+::: {.callout-important}
+## La salud mental también es responsabilidad de la organización
+@levecque2017 encontraron que una parte importante del doctorado presenta síntomas de malestar psicológico, y que la **organización del trabajo** (estilo de dirección, control sobre el propio trabajo, conflicto entre trabajo y vida personal) se asocia a ese riesgo. Dirigir bien no es solo una cuestión de productividad. Si detectas señales de malestar, escucha y deriva a los servicios de atención de la universidad.
+:::
+
+## 3. Retroalimentación que se puede usar
+
+Una crítica vaga («esto está flojo») genera ansiedad y no indica qué cambiar. El **modelo SCI** (situación, comportamiento, impacto) ordena la retroalimentación en tres partes:
+
+1. **Situación**: cuándo y dónde. «En la presentación del seminario del martes…»
+2. **Comportamiento**: lo que se observó, sin juicios. «…pasaste las diapositivas de resultados en dos minutos…»
+3. **Impacto**: el efecto que tuvo. «…y el público no pudo seguir el argumento principal; las preguntas fueron sobre el método.»
+
+Y se cierra con una **pregunta o propuesta**: «¿Qué te parece si en la próxima dedicamos la mitad del tiempo a los resultados?». El modelo sirve igual para reconocer lo que se ha hecho bien: «En la reunión con el consorcio (S) resumiste los avances en una diapositiva (C) y eso hizo que la reunión acabara a tiempo con decisiones claras (I)».
+
+## Laboratorio: construye una retroalimentación {#lab-e8-sci}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+Escribe cada parte y lee la versión completa. El laboratorio señala palabras que suelen convertir una observación en un juicio sobre la persona.
+
+```{ojs}
+//| echo: false
+{
+  const raiz = html`<div class="sci">
+    <label class="sci-c">Situación<textarea rows="2" data-k="s">En la reunión de grupo del lunes</textarea></label>
+    <label class="sci-c">Comportamiento observado<textarea rows="2" data-k="c">siempre llegas tarde y nunca traes el borrador</textarea></label>
+    <label class="sci-c">Impacto<textarea rows="2" data-k="i">no pudimos revisar el capítulo y tuvimos que aplazarlo una semana</textarea></label>
+    <label class="sci-c">Pregunta o propuesta<textarea rows="2" data-k="p">¿Te viene mejor que movamos la reunión o que lo envíes el viernes?</textarea></label>
+    <div class="sci-salida" role="status" aria-live="polite"></div>
+    <style>.sci{display:grid;gap:.5rem}.sci-c{display:flex;flex-direction:column;font-size:.85rem;font-weight:600;gap:.2rem}.sci-c textarea{font-weight:400}.sci-salida{border-left:4px solid var(--bs-primary);padding:.5rem .8rem;background:rgba(127,127,127,.06)}</style>
+  </div>`;
+  const JUICIOS = ["siempre", "nunca", "eres", "vago", "vaga", "desastre", "flojo", "floja", "mal", "irresponsable", "descuidado", "descuidada", "todo", "nada", "típico", "obviamente"];
+  const v = k => raiz.querySelector(`[data-k=${k}]`).value.trim();
+  const pinta = () => {
+    const texto = [v("s"), v("c"), v("i")].filter(Boolean).join(", ") + (v("p") ? ". " + v("p") : ".");
+    const encontrados = JUICIOS.filter(w => new RegExp(`(^|[^a-záéíóúñ])${w}([^a-záéíóúñ]|$)`, "i").test(v("c") + " " + v("i")));
+    raiz.querySelector(".sci-salida").innerHTML = `<p><strong>Versión completa:</strong> «${texto.charAt(0).toUpperCase() + texto.slice(1)}»</p>` +
+      (encontrados.length ? `<p class="lab-medio" style="font-weight:600">Revisa: ${encontrados.map(w => `«${w}»`).join(", ")}. Son generalizaciones o juicios; describe un hecho concreto que se pueda observar.</p>`
+        : `<p class="lab-bien" style="font-weight:600">Describe hechos observables. Antes de decirlo, comprueba que el impacto es real y no una suposición.</p>`) +
+      (!v("p") ? `<p class="small">Añade una pregunta o propuesta: convierte la crítica en una conversación.</p>` : "");
+  };
+  raiz.addEventListener("input", pinta); pinta();
+  return raiz;
+}
+```
+:::
+
+## 4. Más de un mentor
+
+Ninguna persona puede cubrir todas las necesidades de quien empieza: método, redacción, carrera, conciliación, contactos internacionales. Una **red de mentores** reparte esos papeles entre la dirección de tesis, otros investigadores del departamento, compañeros de etapas cercanas (mentoría entre iguales) y personas fuera de la academia. Animar a construir esa red no resta autoridad a la dirección: la complementa.
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Una primera reunión con acuerdo de expectativas
+Una investigadora empieza a dirigir su primera tesis. En la primera reunión, en lugar de hablar solo del tema, repasan juntas una plantilla de acuerdo:
+
+- **Reuniones**: quincenales, 45 minutos; la doctoranda envía el orden del día el día antes y un resumen de acuerdos después.
+- **Borradores**: se envían con una semana de antelación; la directora devuelve comentarios en diez días hábiles.
+- **Autoría**: criterios CRediT; la doctoranda será primera autora de los artículos de la tesis.
+- **Formación**: un congreso internacional al año y una estancia en el tercer año.
+- **Bienestar**: sin mensajes en fin de semana; si hay dificultades personales, se ajustan los plazos.
+
+A los seis meses lo revisan: las reuniones quincenales se quedan cortas en la fase de análisis y pasan a semanales durante dos meses. El acuerdo no es un contrato rígido, sino una base para hablar.
+:::
+
+## Segundo caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Una conversación difícil con el modelo SCI
+Un doctorando lleva tres meses sin avances visibles y no lo menciona en las reuniones. El director prepara la conversación:
+
+- **Situación**: «En las tres últimas reuniones…»
+- **Comportamiento**: «…hemos hablado de lecturas, pero no he visto avances en el análisis que acordamos en enero…»
+- **Impacto**: «…y me preocupa que el calendario del segundo artículo se esté complicando.»
+- **Pregunta**: «¿Qué está pasando? ¿Hay algo que te bloquee y en lo que te pueda ayudar?»
+
+El doctorando explica que no sabe usar el método de análisis y le daba vergüenza decirlo. Acuerdan un curso intensivo y dos sesiones con una posdoc del grupo. La pregunta abierta hizo posible lo que una reprimenda habría cerrado.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Reescribe esta crítica con el modelo SCI: «Tus diapositivas son un desastre».
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: «En el ensayo de ayer (S), las diapositivas de resultados tenían cuatro gráficos y mucho texto cada una (C); me costó saber en qué fijarme mientras hablabas (I). ¿Probamos con un gráfico por diapositiva?».
+:::
+
+**Intermedio.** ¿Qué enfoques de @lee2008 predominan en tu relación de dirección actual (como persona dirigida o como directora)? ¿Cuál falta?
+
+::: {.webex-solution boton="Ver solución"}
+No hay una respuesta correcta. Lo importante es identificar el desequilibrio (por ejemplo, mucho control funcional y poca emancipación en el último año) y proponer un cambio concreto.
+:::
+
+**Avanzado.** Redacta un acuerdo de expectativas de una página para una relación de dirección o mentoría real o imaginaria, con los seis temas del apartado 2.
+
+::: {.webex-solution boton="Ver solución"}
+Debe ser concreto (frecuencias, plazos, criterios) y prever cuándo se revisa. Evita frases como «comunicación fluida» sin definir qué significa.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-e8-enfoque titulo="¿Qué enfoque de supervisión es?" categorias="Funcional|Enculturación|Pensamiento crítico|Emancipación|Relación"}
+- Fijar un calendario con hitos trimestrales → Funcional
+- Presentar al doctorando a los investigadores clave en un congreso → Enculturación
+- «¿Qué otra explicación podría tener ese resultado?» → Pensamiento crítico
+- Dejar que la doctoranda decida qué artículo escribir primero → Emancipación
+- Preguntar cómo está antes de hablar de la tesis → Relación
+:::
+
+::: {.clasificar #ia-e8-sci titulo="¿Hecho observable o juicio?" categorias="Hecho observable|Juicio"}
+- «Enviaste el borrador dos días después de lo acordado» → Hecho observable
+- «Eres poco comprometido» → Juicio
+- «En la reunión no hablaste de los resultados del experimento 2» → Hecho observable
+- «Siempre lo dejas todo para el final» → Juicio // «Siempre» generaliza; describe una situación concreta.
+:::
+
+## Reto evaluable {#reto-e8}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 8 · Tu plan de mentoría
+1. Analiza una relación de dirección o mentoría que conozcas con los cinco enfoques de @lee2008.
+2. Redacta un acuerdo de expectativas de una página.
+3. Prepara una retroalimentación real con el modelo SCI (puede ser positiva).
+4. Dibuja tu red de mentores: qué necesidades cubre cada persona y cuáles quedan sin cubrir.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. @lee2008 describe {{< mcq "tres" "*cinco" "siete" >}} enfoques de supervisión
+2. El enfoque que fomenta la autonomía se llama {{< mcq "funcional" "enculturación" "*emancipación" >}}
+3. Un buen director usa siempre el mismo enfoque durante todo el doctorado. {{< torf false >}}
+4. Un acuerdo de expectativas debe revisarse periódicamente. {{< torf true >}}
+5. En el modelo SCI, la C significa {{< fitb "comportamiento" ignorecase=true >}}
+6. «Siempre llegas tarde» es una buena descripción del comportamiento. {{< torf false >}}
+7. Repartir las necesidades de mentoría entre varias personas se llama red de {{< fitb "mentores" "mentoras" "mentoría" "mentoria" ignorecase=true >}}
+8. ¿Por qué conviene terminar una retroalimentación con una pregunta?
+
+{{< longmcq "Para suavizar la crítica" "*Para abrir una conversación y entender causas que quien da la retroalimentación desconoce" "Porque así lo exige el reglamento de doctorado" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Funcional, enculturación, pensamiento crítico, emancipación y relación.
+- Busca que la persona sea autónoma.
+- El equilibrio cambia con la etapa.
+- Las necesidades cambian a lo largo del doctorado.
+- Situación, comportamiento, impacto.
+- «Siempre» generaliza y suena a juicio sobre la persona.
+- Ninguna persona cubre todas las necesidades.
+- Como en el segundo caso: el problema real era otro.
+:::

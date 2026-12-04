@@ -141,6 +141,12 @@ digraph {
 La secuencia de tareas dependientes cuya duración determina la fecha final: cualquier retraso en ellas retrasa todo el proyecto.
 :::
 
+**Intermedio.** Un proyecto tiene tres tareas en serie de 3, 5 y 2 meses y una cuarta de 4 meses en paralelo con la segunda. ¿Cuánto dura como mínimo y cuál es la ruta crítica?
+
+::: {.webex-solution boton="Ver solución"}
+Diez meses: la ruta crítica son las tres tareas en serie (3 + 5 + 2). La tarea paralela de 4 meses tiene un mes de holgura respecto a la de 5; si se retrasa más de un mes, pasará a ser crítica.
+:::
+
 **Avanzado.** Dibuja el diagrama de Gantt de tu proyecto actual, marca la ruta crítica y añade un margen justificado.
 
 ::: {.webex-solution boton="Ver solución"}

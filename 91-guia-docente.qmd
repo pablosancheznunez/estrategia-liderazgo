@@ -4,13 +4,13 @@ engine: markdown
 
 # Guía para el profesorado {#sec-guia}
 
-El libro sirve como manual de un seminario de doctorado de unas 18-24 horas (seis sesiones) sobre competencias de estrategia, liderazgo y gestión, o como lectura autónoma. Cada capítulo combina una lectura obligatoria, un laboratorio, actividades y un reto aplicado a la situación real de cada participante.
+El libro sirve como manual de un seminario de doctorado de unas 24-32 horas (ocho sesiones) sobre competencias de estrategia, liderazgo y gestión, o como lectura autónoma. Cada capítulo combina una lectura obligatoria, un laboratorio, actividades y un reto aplicado a la situación real de cada participante.
 
 ## Propuesta de evaluación
 
 | Actividad | Peso orientativo |
 |---|---|
-| Retos evaluables (elegir 4 de 6) | 60 % |
+| Retos evaluables (elegir 5 de 8) | 60 % |
 | Presentación final: plan estratégico a tres años | 25 % |
 | Autoevaluaciones y participación | 15 % |
 
@@ -42,3 +42,7 @@ python3 herramientas/pdf.py
 quarto render
 python3 herramientas/diapositivas.py
 ```
+
+## Editar y ampliar el libro
+
+Cada página tiene el enlace **Editar esta página** (columna derecha): abre el capítulo en GitHub, donde puedes cambiarlo y guardarlo. La web se actualiza sola en unos 30 minutos. La guía [Cómo editar y ampliar el libro](https://github.com/pablosancheznunez/estrategia-liderazgo/blob/main/COMO-EDITAR.md) explica dónde está cada cosa y cómo crear actividades nuevas copiando y adaptando ejemplos.

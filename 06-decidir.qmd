@@ -154,6 +154,12 @@ digraph {
 La otra oferta de un año en tu ciudad: lo que harías si no hubiera acuerdo.
 :::
 
+**Intermedio.** Identifica la posición y el interés en esta frase: «No quiero dar clases el próximo curso; necesito terminar la tesis antes de que acabe el contrato».
+
+::: {.webex-solution boton="Ver solución"}
+Posición: no dar clases. Interés: terminar la tesis a tiempo. Conocer el interés abre otras opciones, como reducir las horas o concentrarlas en un cuatrimestre.
+:::
+
 **Avanzado.** Prepara una negociación real (contrato, autoría, reparto de tareas) con la plantilla del apéndice.
 
 ::: {.webex-solution boton="Ver solución"}

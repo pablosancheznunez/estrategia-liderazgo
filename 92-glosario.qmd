@@ -128,3 +128,27 @@ La posición es lo que se pide; el interés, el motivo por el que se pide. → [
 
 ### MAAN {#gl-maan}
 Mejor alternativa a un acuerdo negociado (BATNA). → [Capítulo 6](06-decidir.qmd)
+
+### Convocatoria {#gl-convocatoria}
+Llamada pública de una agencia u organismo para presentar propuestas, con sus bases, criterios y plazos. → [Capítulo 7](07-financiacion.qmd)
+
+### Criterio de evaluación {#gl-criterio}
+Aspecto que el panel puntúa (por ejemplo, excelencia, impacto o ejecución), con su escala y su peso. → [Capítulo 7](07-financiacion.qmd)
+
+### Umbral {#gl-umbral}
+Puntuación mínima que una propuesta debe alcanzar en un criterio o en total para poder ser financiada. → [Capítulo 7](07-financiacion.qmd)
+
+### Lógica de intervención {#gl-logica}
+Cadena que une problema, objetivos, métodos, resultados e impacto de una propuesta. → [Capítulo 7](07-financiacion.qmd)
+
+### Revisión interna {#gl-revision-interna}
+Lectura crítica de una propuesta por colegas, con la guía de evaluación, antes de enviarla. → [Capítulo 7](07-financiacion.qmd)
+
+### Acuerdo de expectativas {#gl-expectativas}
+Documento breve que fija reuniones, plazos, autoría y otros compromisos de una relación de dirección. → [Capítulo 8](08-mentoria.qmd)
+
+### Modelo SCI {#gl-sci}
+Forma de dar retroalimentación en tres partes: situación, comportamiento observado e impacto. → [Capítulo 8](08-mentoria.qmd)
+
+### Red de mentores {#gl-red-mentores}
+Conjunto de personas que cubren distintas necesidades de desarrollo, en lugar de un único mentor. → [Capítulo 8](08-mentoria.qmd)

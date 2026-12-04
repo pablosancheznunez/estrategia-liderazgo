@@ -153,6 +153,12 @@ digraph {
 Evitarla o reformularla: exige mucho esfuerzo para poco avance del conocimiento.
 :::
 
+**Intermedio.** Tienes tres ideas: A (ganancia 5, dificultad 2), B (ganancia 3, dificultad 4) y C (ganancia 4, dificultad 5). ¿En qué orden las abordarías y por qué?
+
+::: {.webex-solution boton="Ver solución"}
+Primero A (mucha ganancia y poca dificultad). Entre B y C, depende de tu estrategia: C tiene más ganancia pero también más riesgo, así que conviene preparar el terreno con A y quizá descartar B, que tiene poca ganancia para su dificultad.
+:::
+
 **Avanzado.** Prioriza tus propias ideas con la tabla del caso y escribe qué dejarás de hacer este año.
 
 ::: {.webex-solution boton="Ver solución"}

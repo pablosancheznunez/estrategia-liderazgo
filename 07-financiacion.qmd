@@ -1,0 +1,258 @@
+---
+engine: markdown
+---
+
+# Capítulo 7. Conseguir financiación: propuestas competitivas {#sec-cap7}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Leer una convocatoria como la leerá el panel: criterios, umbrales y pesos.
+- Construir la lógica de una propuesta: problema, objetivos, métodos, resultados e impacto.
+- Escribir un resumen convincente y preparar la revisión interna antes de enviar.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Convocatoria](92-glosario.qmd#gl-convocatoria) · [Criterio de evaluación](92-glosario.qmd#gl-criterio) · [Umbral](92-glosario.qmd#gl-umbral) · [Lógica de intervención](92-glosario.qmd#gl-logica) · [Paquete de trabajo](92-glosario.qmd#gl-paquete) · [Revisión interna](92-glosario.qmd#gl-revision-interna)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Pier, E. L.; Brauer, M.; Filut, A.; Kaatz, A.; Raclaw, J.; Nathan, M. J.; Ford, C. E.; Carnes, M. (2018). [Low agreement among reviewers evaluating the same NIH grant applications](https://doi.org/10.1073/pnas.1714379115). *Proceedings of the National Academy of Sciences*, 115(12), 2952-2957.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @graves2011 — Cuánto varía la puntuación de una misma propuesta según quién la evalúe.
+
+## 1. Leer la convocatoria como un evaluador
+
+El error más frecuente no es una mala idea, sino una buena idea **mal encajada** en la convocatoria. Antes de escribir una línea, extrae de las bases y de la guía para evaluadores:
+
+| Qué buscar | Por qué importa |
+|---|---|
+| **Objetivo de la convocatoria** | El panel puntúa el encaje: una propuesta excelente fuera de alcance no se financia |
+| **Criterios y pesos** | Indican dónde poner el esfuerzo (y el espacio) |
+| **Umbrales** | Una puntuación por debajo del mínimo en un solo criterio puede eliminar la propuesta |
+| **Requisitos formales** | Extensión, plantilla, firmas, anexos: un error formal la excluye antes de evaluarla |
+| **Presupuesto y duración** | Pedir mucho más (o mucho menos) de lo habitual es una señal de mala planificación |
+| **Resultados de ediciones anteriores** | Tasa de éxito, proyectos financiados, informes de evaluación |
+
+En los programas europeos de investigación, por ejemplo, muchas convocatorias puntúan tres criterios (**excelencia**, **impacto** y **calidad y eficiencia de la ejecución**) de 0 a 5, con un umbral de 3 en cada uno y de 10 en el total. Otras agencias usan criterios y escalas distintas: comprueba siempre los de tu convocatoria.
+
+## Laboratorio: ¿pasaría los umbrales? {#lab-e7-umbrales}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+Puntúa con honestidad tu propuesta en cada criterio (0-5, en pasos de 0,5) y ajusta los umbrales a los de tu convocatoria. Fíjate en que un total alto no compensa un criterio por debajo de su umbral.
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof p_exc = rango("Excelencia", [0, 5], {step: 0.5, value: 4.5, formato: x => x.toFixed(1).replace(".", ",")})
+viewof p_imp = rango("Impacto", [0, 5], {step: 0.5, value: 4, formato: x => x.toFixed(1).replace(".", ",")})
+viewof p_eje = rango("Calidad de la ejecución", [0, 5], {step: 0.5, value: 2.5, formato: x => x.toFixed(1).replace(".", ",")})
+viewof u_cri = rango("Umbral por criterio", [0, 5], {step: 0.5, value: 3, formato: x => x.toFixed(1).replace(".", ",")})
+viewof u_tot = rango("Umbral total", [0, 15], {step: 0.5, value: 10, formato: x => x.toFixed(1).replace(".", ",")})
+```
+
+```{ojs}
+//| echo: false
+{
+  const c = [["Excelencia", p_exc], ["Impacto", p_imp], ["Calidad de la ejecución", p_eje]];
+  const tot = p_exc + p_imp + p_eje, fallan = c.filter(([, v]) => v < u_cri);
+  const ok = !fallan.length && tot >= u_tot;
+  const f = x => x.toFixed(1).replace(".", ",");
+  const d = html`<div role="status"></div>`;
+  d.innerHTML = `<svg viewBox="0 0 440 110" width="100%" style="max-width:480px" role="img" aria-label="Puntuación de cada criterio frente al umbral">
+    ${c.map(([n, v], i) => `<text x="0" y="${22 + i * 32}" font-size="12" fill="currentColor">${n}</text>
+      <rect x="170" y="${10 + i * 32}" width="${v * 50}" height="18" rx="3" fill="${v < u_cri ? "#c0392b" : "#2a78d6"}"/>
+      <text x="${176 + v * 50}" y="${23 + i * 32}" font-size="11" fill="currentColor">${f(v)}</text>`).join("")}
+    <line x1="${170 + u_cri * 50}" x2="${170 + u_cri * 50}" y1="4" y2="104" stroke="#eb6834" stroke-dasharray="4 3"/></svg>
+   <p>Total: <strong>${f(tot)}</strong> de 15 (umbral ${f(u_tot)}).</p>
+   <p style="font-weight:600" class="${ok ? "lab-bien" : "lab-mal"}">${ok ? "Supera todos los umbrales. Ahora compite con el resto: en convocatorias con tasas de éxito bajas, aprobar no basta para obtener financiación." : fallan.length ? `No pasa: ${fallan.map(x => x[0].toLowerCase()).join(" y ")} por debajo del umbral. Da igual lo alta que sea la excelencia.` : "No pasa: el total no llega al umbral."}</p>`;
+  return d;
+}
+```
+:::
+
+## 2. La lógica de la propuesta
+
+Una propuesta convincente se lee como una cadena en la que cada eslabón justifica el siguiente. Si un evaluador puede preguntar «¿y esto por qué?» en cualquier punto, falta un eslabón.
+
+```{dot}
+//| label: fig-e7-logica
+//| fig-cap: "La lógica de intervención: cada elemento de la propuesta responde al anterior."
+//| fig-alt: "Cadena de cinco cajas: problema o laguna, objetivos, métodos y paquetes de trabajo, resultados esperados e impacto, con una flecha de vuelta del impacto al problema."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=11];
+  edge [color="#45433f", fontname="Helvetica", fontsize=10];
+  p [label="Problema\no laguna"]; o [label="Objetivos\n(medibles)"]; m [label="Métodos y\npaquetes de trabajo"]; r [label="Resultados\nesperados"]; i [label="Impacto", fillcolor="#eaf6ef"];
+  p -> o -> m -> r -> i; i -> p [style=dashed, label="¿resuelve el problema?"];
+}
+```
+
+- **Problema o laguna**: qué no sabemos y por qué importa ahora. Con datos y referencias, no con adjetivos.
+- **Objetivos**: uno general y tres o cuatro específicos, verificables. «Explorar» y «profundizar» no son verificables; «estimar», «desarrollar y validar», «comparar», sí.
+- **Métodos y paquetes de trabajo**: cada objetivo tiene al menos un paquete con tareas, responsables, meses y entregables.
+- **Resultados**: qué existirá al final que no existía antes (un conjunto de datos, un modelo, una herramienta, una guía).
+- **Impacto**: quién usará esos resultados y cómo se va a enterar (plan de difusión, ciencia abierta, transferencia).
+
+## 3. El resumen: la página que todos leen
+
+Muchos evaluadores deciden su opinión en el resumen. Una estructura que funciona en casi cualquier convocatoria:
+
+1. **Contexto** (1-2 frases): el problema y su importancia.
+2. **Laguna**: lo que falta por saber o resolver.
+3. **Objetivo**: «Este proyecto…» con un verbo claro.
+4. **Enfoque**: cómo, en una o dos frases, con lo que lo hace original.
+5. **Resultados e impacto**: qué se obtendrá y para quién.
+
+::: {.callout-tip}
+## La prueba del pasillo
+Explica tu proyecto en 30 segundos a alguien de otra área. Si no entiende qué problema resuelves, el panel (que también puede incluir personas de áreas vecinas) tampoco lo entenderá. Reescribe el resumen hasta que pase la prueba.
+:::
+
+## 4. Presupuesto, cronograma y riesgos
+
+- **Presupuesto justificado**: cada partida se explica por una tarea. «Material fungible: 3000 €» no convence; «licencias del programa X para la tarea 2.3» sí.
+- **Cronograma realista**: aplica lo visto sobre la falacia de la planificación (capítulo 6). Deja margen para permisos, contrataciones y revisiones éticas.
+- **Riesgos y contingencias**: dos o tres riesgos principales con su medida (capítulo 5). Los evaluadores no esperan proyectos sin riesgos, sino equipos que los conocen.
+- **Equipo**: demuestra que cada perfil es necesario. Si falta una competencia, di cómo se cubrirá (colaboración, formación, contratación).
+
+## 5. Revisión interna y reenvío
+
+@pier2018 encontraron un **acuerdo muy bajo** entre evaluadores que puntuaban las mismas propuestas: la misma solicitud podía recibir valoraciones muy distintas según quién la leyera. Dos consecuencias prácticas:
+
+1. **Una revisión interna exigente** antes de enviar reduce errores evitables. Pide a dos personas que la lean como evaluadoras, con la guía oficial en la mano, al menos tres semanas antes del plazo.
+2. **Un rechazo no es un veredicto definitivo**. Con buenos informes de evaluación, reenviar una propuesta mejorada (a la misma o a otra convocatoria) es una estrategia habitual y razonable.
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Reescribir un objetivo para que se pueda evaluar
+**Versión inicial**: «Profundizar en el conocimiento del uso de los repositorios institucionales por parte del personal investigador».
+
+**Problemas**: «profundizar» no es verificable, no dice qué se medirá ni cómo se sabrá que se ha logrado.
+
+**Versión revisada**: «Estimar la proporción de artículos con financiación pública depositados en repositorios institucionales españoles entre 2020 y 2025, y modelizar qué características del artículo y del autor predicen el depósito».
+
+**Qué ha ganado**: un verbo medible (estimar, modelizar), una población y un periodo concretos, y un resultado que el panel puede imaginar (una estimación con su intervalo y un modelo). Ahora el paquete de trabajo y el entregable se derivan casi solos.
+:::
+
+## Segundo caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Leer un informe de evaluación para reenviar
+Una propuesta obtiene 4,5 en excelencia, 3,5 en impacto y 2,5 en ejecución, y no se financia. El informe dice: «el plan de trabajo no detalla responsables ni entregables; la gestión de riesgos es genérica».
+
+1. **Separar lo corregible de lo opinable**: los dos comentarios son corregibles; ninguno cuestiona la idea.
+2. **Plan de cambios**: tabla de paquetes con responsable, meses y entregables; tres riesgos específicos con medida y responsable.
+3. **Reforzar el impacto** (3,5) con un plan de difusión concreto y usuarios identificados.
+4. **Reenviar** en la siguiente edición, con un párrafo (si la convocatoria lo permite) que resuma cómo se han atendido las observaciones.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Reescribe este objetivo para que sea verificable: «Analizar la ciencia abierta en la universidad».
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: «Cuantificar la proporción de artículos de la universidad en acceso abierto (2020-2025) por área y vía de acceso, y comparar su evolución con la media nacional». Tiene verbo medible, población, periodo y comparación.
+:::
+
+**Intermedio.** Toma el resumen de un proyecto financiado de tu área (las agencias publican listados) e identifica las cinco partes del apartado 3.
+
+::: {.webex-solution boton="Ver solución"}
+Señala con colores contexto, laguna, objetivo, enfoque y resultados. Lo habitual es que alguna parte falte o sea débil: anota cómo la reforzarías.
+:::
+
+**Avanzado.** Redacta la primera página de una propuesta propia: resumen, objetivos y una tabla de paquetes de trabajo con responsables, meses y entregables.
+
+::: {.webex-solution boton="Ver solución"}
+Comprueba la cadena del apartado 2: cada objetivo debe tener al menos un paquete y un entregable, y cada entregable debe contribuir al impacto.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-e7-parte titulo="¿A qué parte de la propuesta pertenece?" categorias="Problema|Objetivo|Métodos|Impacto"}
+- «En nuestra muestra piloto, el 40 % de los conjuntos de datos depositados no tiene licencia, lo que impide reutilizarlos» → Problema
+- «Desarrollar y validar una herramienta que asigne licencias de forma asistida» → Objetivo
+- «Paquete 2: evaluación con 30 personas usuarias en tres repositorios (meses 10-18)» → Métodos
+- «Los repositorios podrán integrar la herramienta en su flujo de depósito» → Impacto
+- «Muestreo estratificado de 1200 conjuntos de datos» → Métodos
+:::
+
+::: {.ordenar #ia-e7-plan titulo="Ordena la preparación de una propuesta"}
+1. Leer las bases y la guía para evaluadores
+2. Definir problema y objetivos
+3. Diseñar paquetes de trabajo, cronograma y presupuesto
+4. Redactar la propuesta completa
+5. Revisión interna con la guía de evaluación
+6. Revisar requisitos formales y enviar con margen
+:::
+
+::: {.escenario #ia-e7-plazo titulo="Una semana antes del plazo"}
+A siete días del cierre, tu propuesta está escrita pero nadie la ha leído aparte de ti.
+
+### Decisión {#e7e-inicio}
+¿Qué haces?
+
+- [Pulir la redacción tú solo hasta el último día](#e7e-solo)
+- [Pedir hoy a dos colegas una lectura de 48 horas con la guía de evaluación, centrada en criterios y umbrales](#e7e-revision)
+
+### Solo {#e7e-solo .final .mal}
+Llegarás al plazo con un texto bonito y los mismos puntos ciegos. Los errores de encaje o de lógica rara vez los ve quien escribe.
+
+### Revisión {#e7e-revision .final .bien}
+Una lectura breve y dirigida detecta los problemas que más puntos cuestan. Para la próxima, planifica la revisión tres semanas antes.
+:::
+
+## Reto evaluable {#reto-e7}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 7 · Una propuesta en dos páginas
+1. Elige una convocatoria real y resume en una tabla sus criterios, pesos y umbrales.
+2. Redacta el resumen (máximo 250 palabras) con la estructura del apartado 3.
+3. Escribe los objetivos y una tabla de paquetes de trabajo con responsables, meses y entregables.
+4. Pide a una persona que la evalúe con la guía oficial y responde a sus comentarios.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. Una puntuación por debajo del umbral en un solo criterio puede eliminar una propuesta aunque el total sea alto. {{< torf true >}}
+2. «Profundizar en el conocimiento de…» es un buen objetivo verificable. {{< torf false >}}
+3. La cadena problema → objetivos → métodos → resultados → impacto se llama lógica de {{< fitb "intervención" "intervencion" ignorecase=true >}}
+4. Cada partida del presupuesto debe justificarse por {{< mcq "su coste de mercado" "*una tarea del proyecto" "lo que se pidió en la convocatoria anterior" >}}
+5. Según @pier2018, los evaluadores que leen la misma propuesta suelen coincidir mucho. {{< torf false >}}
+6. La revisión interna conviene planificarla {{< mcq "el día antes del plazo" "*varias semanas antes del plazo" "después de enviar" >}}
+7. Un rechazo con buenos informes de evaluación suele ser una buena base para {{< fitb "reenviar" "reenviarla" "volver a enviar" ignorecase=true >}}
+8. ¿Qué es lo primero que hay que hacer al preparar una propuesta?
+
+{{< longmcq "Redactar el presupuesto" "*Leer las bases y la guía de evaluación para entender criterios, umbrales y encaje" "Escribir el apartado de impacto" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Los umbrales por criterio son eliminatorios en muchas convocatorias.
+- No dice qué se medirá ni cuándo se habrá logrado.
+- Cada elemento justifica el siguiente.
+- Así el panel ve que el gasto es necesario.
+- Encontraron un acuerdo muy bajo entre evaluadores.
+- Así hay tiempo de corregir lo que salga.
+- Muchas propuestas se financian en el segundo intento.
+- El encaje con la convocatoria condiciona todo lo demás.
+:::

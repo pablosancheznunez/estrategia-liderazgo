@@ -157,6 +157,12 @@ digraph {
 No. Por ejemplo: «Publicar antes de diciembre un artículo como primer autor en una revista de mi área con revisión por pares».
 :::
 
+**Intermedio.** Convierte la meta «quiero una plaza estable» en tres objetivos SMART para el próximo año.
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: «Enviar dos artículos como primera autora a revistas del primer cuartil antes de diciembre»; «Impartir 60 horas de docencia de grado este curso»; «Solicitar la acreditación correspondiente en junio con el CV actualizado». Cada uno es específico, medible, alcanzable, relevante y con fecha.
+:::
+
 **Avanzado.** Redacta tu plan individual de desarrollo en una página y compártelo con una persona de confianza para recibir comentarios.
 
 ::: {.webex-solution boton="Ver solución"}

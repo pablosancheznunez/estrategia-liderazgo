@@ -148,6 +148,12 @@ digraph {
 Las expectativas claras (calendario, tiempos, formato de comentarios) y el reconocimiento.
 :::
 
+**Intermedio.** Describe una conducta de liderazgo transformacional que podrías tener en una reunión de tu grupo sin tener ningún cargo.
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo, conectar el trabajo de cada persona con el objetivo común («este análisis es el que permitirá responder la pregunta del proyecto») o reconocer en público la aportación de una compañera. No requieren autoridad formal.
+:::
+
 **Avanzado.** Identifica una situación en tu entorno en la que podrías ejercer liderazgo sin cargo y diseña tres conductas concretas.
 
 ::: {.webex-solution boton="Ver solución"}
