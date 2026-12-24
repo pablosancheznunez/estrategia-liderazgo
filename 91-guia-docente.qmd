@@ -4,13 +4,13 @@ engine: markdown
 
 # Guía para el profesorado {#sec-guia}
 
-El libro sirve como manual de un seminario de doctorado de unas 24-32 horas (ocho sesiones) sobre competencias de estrategia, liderazgo y gestión, o como lectura autónoma. Cada capítulo combina una lectura obligatoria, un laboratorio, actividades y un reto aplicado a la situación real de cada participante.
+El libro sirve como manual de un seminario de doctorado de unas 30-40 horas (diez sesiones) sobre competencias de estrategia, liderazgo y gestión, o como lectura autónoma. Cada capítulo combina una lectura obligatoria, un laboratorio, actividades y un reto aplicado a la situación real de cada participante.
 
 ## Propuesta de evaluación
 
 | Actividad | Peso orientativo |
 |---|---|
-| Retos evaluables (elegir 5 de 8) | 60 % |
+| Retos evaluables (elegir 6 de 10) | 60 % |
 | Presentación final: plan estratégico a tres años | 25 % |
 | Autoevaluaciones y participación | 15 % |
 
@@ -18,7 +18,7 @@ La rúbrica común valora el análisis de la situación (25 %), el uso de marcos
 
 ## Actividades interactivas y laboratorios
 
-Laboratorios: cartera de problemas (matriz de Alon), reparto del tiempo semanal, perfil de conductas de liderazgo, declaración de contribuciones CRediT, matriz de riesgos y matriz de decisión ponderada. Escenarios: una oferta de empleo inesperada, un error en los datos y la negociación del orden de autoría. En el PDF y el EPUB, las actividades aparecen en papel con su solución.
+Laboratorios: cartera de problemas (matriz de Alon), reparto del tiempo semanal, perfil de conductas de liderazgo, declaración de contribuciones CRediT, matriz de riesgos matriz de decisión ponderada, mapa de tu red de colaboración y constructor de la teoría del cambio. Escenarios: una oferta de empleo inesperada, un error en los datos y la negociación del orden de autoría. En el PDF y el EPUB, las actividades aparecen en papel con su solución.
 
 ## Recomendaciones
 
@@ -28,7 +28,7 @@ Muchos retos tocan la situación personal y laboral de los participantes: convie
 
 Las preguntas están exportadas a **Moodle XML** (*Banco de preguntas → Importar → Formato Moodle XML*); cada pregunta conserva su explicación como retroalimentación general.
 
-**Descarga el banco de preguntas:** [todo el libro](moodle/autoevaluacion_todo.xml) · por capítulo: [01](moodle/autoevaluacion_01_estrategia.xml) · [02](moodle/autoevaluacion_02_carrera.xml) · [03](moodle/autoevaluacion_03_liderar.xml) · [04](moodle/autoevaluacion_04_equipos.xml) · [05](moodle/autoevaluacion_05_proyectos.xml) · [06](moodle/autoevaluacion_06_decidir.xml)
+**Descarga el banco de preguntas:** [todo el libro](moodle/autoevaluacion_todo.xml) · por capítulo: [01](moodle/autoevaluacion_01_estrategia.xml) · [02](moodle/autoevaluacion_02_carrera.xml) · [03](moodle/autoevaluacion_03_liderar.xml) · [04](moodle/autoevaluacion_04_equipos.xml) · [05](moodle/autoevaluacion_05_proyectos.xml) · [06](moodle/autoevaluacion_06_decidir.xml) · [07](moodle/autoevaluacion_07_financiacion.xml) · [08](moodle/autoevaluacion_08_mentoria.xml) · [09](moodle/autoevaluacion_09_colaboracion.xml) · [10](moodle/autoevaluacion_10_transferencia.xml)
 
  Las diapositivas de cada capítulo están en [diapositivas/](diapositivas/index.html){target="_blank"}.
 

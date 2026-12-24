@@ -50,6 +50,8 @@ book:
     - 06-decidir.qmd
     - 07-financiacion.qmd
     - 08-mentoria.qmd
+    - 09-colaboracion.qmd
+    - 10-transferencia.qmd
   appendices:
   - 90-herramientas.qmd
   - 94-laboratorio.qmd

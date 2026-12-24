@@ -1,0 +1,230 @@
+---
+engine: markdown
+---
+
+# Capítulo 10. Transferencia e impacto social {#sec-cap10}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Distinguir las formas de transferencia del conocimiento: comercialización, colaboración con empresas y administraciones, asesoramiento y participación pública.
+- Planificar el impacto de un proyecto con una teoría del cambio y un mapa de actores.
+- Documentar las evidencias de impacto para la evaluación (convocatorias, sexenios, currículos narrativos).
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Transferencia del conocimiento](92-glosario.qmd#gl-transferencia) · [Teoría del cambio](92-glosario.qmd#gl-teoria-cambio) · [Mapa de actores](92-glosario.qmd#gl-actores) · [Contrato del artículo 60](92-glosario.qmd#gl-art60) · [Evidencia de impacto](92-glosario.qmd#gl-evidencia-impacto)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Reed, M. S.; Ferré, M.; Martin-Ortega, J.; Blanche, R.; Lawford-Rolfe, R.; Dallimer, M.; Holden, J. (2021). [Evaluating impact from research: A methodological framework](https://doi.org/10.1016/j.respol.2020.104147). *Research Policy*, 50(4), 104147.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @perkmann2013 — La colaboración informal con empresas (contratos, consultoría, investigación conjunta) es mucho más frecuente que las patentes y las *spin-offs*.
+
+## 1. Más allá de las patentes
+
+Cuando se habla de transferencia, se piensa en patentes y empresas derivadas. Pero @perkmann2013 mostraron, revisando décadas de estudios, que la mayor parte de la relación entre universidad y sociedad pasa por el **compromiso académico** (*academic engagement*): investigación contratada, consultoría, proyectos conjuntos, formación a medida o asesoramiento. Y en ciencias sociales y humanidades, la transferencia llega sobre todo a **administraciones, organizaciones sociales, instituciones culturales y medios**.
+
+| Forma | Ejemplos | Más habitual en |
+|---|---|---|
+| **Comercialización** | Patentes, licencias, empresas derivadas | Ingenierías, ciencias de la vida |
+| **Investigación contratada y consultoría** | Contratos con empresas o administraciones (en España, del artículo 60 de la LOSU, antiguo 83 de la LOU) | Todas las áreas |
+| **Investigación colaborativa** | Proyectos con socios no académicos, cátedras, doctorados industriales | Todas las áreas |
+| **Asesoramiento a políticas** | Informes para administraciones, participación en comisiones de expertos | Ciencias sociales, salud, medio ambiente |
+| **Participación pública** | Ciencia ciudadana, divulgación, exposiciones, materiales educativos abiertos | Todas las áreas, especialmente humanidades |
+
+: Formas de transferencia del conocimiento {#tbl-e10-formas}
+
+::: {.callout-note}
+## Transferencia, divulgación e impacto
+La **divulgación** (capítulo 7 de *Retórica y oratoria*) comunica resultados; la **transferencia** implica que otros los **usen**; el **impacto** es el **cambio** que resulta de ese uso: una práctica profesional distinta, una norma nueva, un servicio mejorado. No todo lo que comunicas genera impacto, y el impacto puede tardar años.
+:::
+
+## 2. Planificar el impacto: la teoría del cambio
+
+Las convocatorias (Horizonte Europa, la AEI, fundaciones) piden explicar el impacto esperado. Una **teoría del cambio** lo hace de forma ordenada: describe la cadena que lleva de lo que haces al cambio que esperas, con los supuestos que la sostienen [@reed2021].
+
+```{dot}
+//| label: fig-e10-cambio
+//| fig-cap: "Teoría del cambio: de las actividades del proyecto al impacto, con los supuestos de cada paso."
+//| fig-alt: "Cadena de cinco cajas de izquierda a derecha: recursos, actividades, productos, resultados a medio plazo e impacto. Debajo de las flechas, los supuestos que deben cumplirse para pasar de una a otra."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=10];
+  edge [color="#45433f", fontname="Helvetica", fontsize=9];
+  a [label="Recursos\n(equipo, datos,\nfinanciación)"]; b [label="Actividades\n(investigar,\ntalleres)"]; c [label="Productos\n(informe, guía,\nherramienta)"]; d [label="Resultados\n(los actores\nlo usan)", fillcolor="#fff7e0"]; e [label="Impacto\n(cambio en\nprácticas o normas)", fillcolor="#eaf6ef"];
+  a -> b; b -> c; c -> d [label="supuesto: llega\na quien decide"]; d -> e [label="supuesto: hay\nvoluntad de cambio"];
+}
+```
+
+Los **supuestos** son la parte más útil: obligan a pensar qué tiene que pasar para que un informe se lea, se entienda y se use. Si el supuesto es que «los responsables de las bibliotecas conocerán la guía», hace falta una actividad para que la conozcan.
+
+### Mapa de actores
+
+No todos los actores son iguales. Un **mapa de actores** los sitúa según su **interés** en el tema y su **influencia** sobre el cambio:
+
+| | Poco interés | Mucho interés |
+|---|---|---|
+| **Mucha influencia** | Mantener informados (p. ej., un ministerio) | Implicar desde el diseño (p. ej., la red de bibliotecas que aplicará la guía) |
+| **Poca influencia** | Seguimiento mínimo | Mantener informados y consultar (p. ej., asociaciones de usuarios) |
+
+: Estrategias según interés e influencia {#tbl-e10-actores}
+
+## Laboratorio: tu teoría del cambio {#lab-e10-cambio}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador; lo que escribes no sale de él
+:::
+
+Rellena cada eslabón de la cadena para tu proyecto. El laboratorio comprueba que nombras **a quién** va dirigido, que el impacto describe un **cambio** y que has explicitado algún supuesto.
+
+```{ojs}
+//| echo: false
+{
+  const campos = [["Actividades", "Analizaremos los datos de préstamo de 50 bibliotecas públicas."],
+    ["Productos", "Una guía de indicadores y un panel abierto."],
+    ["Quién lo usará", "Los responsables de las redes de bibliotecas municipales."],
+    ["Resultado esperado", "Las redes usarán los indicadores en su planificación anual."],
+    ["Impacto", "Mejor asignación de recursos a los barrios con menos préstamos."],
+    ["Supuestos", "Los responsables tienen tiempo y formación para usar el panel."]];
+  const raiz = html`<div><div style="display:grid;gap:.5rem">${campos.map(([n, v], i) => `<label style="display:flex;flex-direction:column;font-weight:600;font-size:.85rem;gap:.2rem">${n}<textarea rows="2" data-i="${i}" style="font-weight:400">${v}</textarea></label>`).join("")}</div>
+    <div role="status" aria-live="polite" class="e10-sal" style="margin-top:.7rem"></div></div>`;
+  const pinta = () => {
+    const v = [...raiz.querySelectorAll("textarea")].map(t => t.value.trim());
+    const quien = v[2].length > 10 && !/^(la sociedad|todo el mundo|el público|la gente)\.?$/i.test(v[2]);
+    const cambio = /(mejor|reduc|aument|cambi|nuev|adopt|usar|aplic|menos|más)/i.test(v[4]);
+    const supuestos = v[5].length > 10;
+    const completo = v.every(x => x.length > 5);
+    const fila = (ok, t) => `<li class="${ok ? "lab-bien" : "lab-mal"}">${ok ? "✓" : "✗"} ${t}</li>`;
+    raiz.querySelector(".e10-sal").innerHTML = `<p><strong>Cadena:</strong> ${v.slice(0, 5).map(x => x || "…").join(" → ")}</p><ul style="list-style:none;padding-left:0">
+      ${fila(completo, "Todos los eslabones tienen contenido")}
+      ${fila(quien, quien ? "Nombras destinatarios concretos" : "Concreta a quién va dirigido («la sociedad» es demasiado vago)")}
+      ${fila(cambio, cambio ? "El impacto describe un cambio" : "El impacto debe describir un cambio (qué será distinto)")}
+      ${fila(supuestos, supuestos ? "Has explicitado supuestos" : "Escribe al menos un supuesto que deba cumplirse")}</ul>`;
+  };
+  raiz.addEventListener("input", pinta); pinta();
+  return raiz;
+}
+```
+:::
+
+## 3. Documentar las evidencias de impacto
+
+El impacto se reconoce cada vez más en la evaluación: los **currículos narrativos** (capítulo 2) piden describir contribuciones a la sociedad, y en España la ANECA evalúa la actividad de transferencia en los sexenios desde la convocatoria piloto de 2018. Pero el impacto solo cuenta si se puede **demostrar**. @reed2021 proponen recoger evidencias desde el principio del proyecto, no al final:
+
+| Tipo de evidencia | Ejemplos |
+|---|---|
+| **Uso documentado** | Una norma, guía o informe oficial que cita tu trabajo; un protocolo que lo adopta |
+| **Testimonios** | Cartas o declaraciones de quien usó los resultados explicando qué cambió |
+| **Indicadores de uso** | Descargas de una herramienta, número de organizaciones que la usan, asistentes a una formación |
+| **Contratos y convenios** | Contratos del artículo 60, convenios con administraciones, cátedras |
+| **Cobertura y atención** | Noticias, menciones en documentos de políticas (capítulo 16 de *Investigación sobre la investigación*) |
+
+: Evidencias de impacto {#tbl-e10-evidencias}
+
+::: {.callout-tip}
+## Un registro de impacto
+Abre un documento al empezar cada proyecto y anota con fecha cada interacción con actores no académicos, cada uso de tus resultados y cada evidencia (correos, enlaces, capturas). Dentro de cinco años, cuando prepares un sexenio o un currículo narrativo, no recordarás los detalles.
+:::
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Un proyecto de humanidades con impacto documentado
+Un grupo investiga la historia de los archivos municipales de una comarca.
+
+1. **Mapa de actores**: archivos municipales (mucho interés, poca influencia), diputación provincial (mucha influencia), asociaciones culturales y centros educativos.
+2. **Teoría del cambio**: la investigación produce un inventario y una exposición virtual → los archivos los usan para priorizar la digitalización → la diputación financia un plan de digitalización.
+3. **Supuesto crítico**: la diputación conoce el inventario. Actividad añadida: una reunión técnica y un informe breve de dos páginas.
+4. **Evidencias**: carta de la diputación que cita el inventario en su plan, convenio de digitalización, visitas a la exposición y talleres con centros educativos.
+5. **Uso en la evaluación**: el caso se describe en el currículo narrativo del investigador principal y en la memoria de transferencia.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Identifica tres actores no académicos interesados en tu investigación y sitúalos en el mapa de interés e influencia.
+
+::: {.webex-solution boton="Ver solución"}
+Para cada uno, anota qué le interesa de tu trabajo, qué influencia tiene sobre el cambio que buscas y cuál sería la mejor forma de implicarlo (consulta, colaboración, información periódica).
+:::
+
+**Intermedio.** Escribe el apartado de impacto esperado (200 palabras) de una propuesta usando una teoría del cambio.
+
+::: {.webex-solution boton="Ver solución"}
+Nombra a los destinatarios, los productos que usarán, el cambio esperado y cómo lo medirás (indicadores y evidencias). Incluye al menos un supuesto y la actividad que lo asegura. Evita promesas que el proyecto no puede controlar.
+:::
+
+**Avanzado.** Revisa tu actividad de los últimos cinco años y prepara un registro de impacto con todas las evidencias que puedas documentar.
+
+::: {.webex-solution boton="Ver solución"}
+Clasifícalas con la tabla de evidencias y distingue entre atención (menciones, noticias) y uso o cambio documentado. Las segundas son las que más pesan en la evaluación del impacto.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-e10-tipo titulo="¿Divulgación, transferencia o impacto?" categorias="Divulgación|Transferencia|Impacto"}
+- Una charla en una biblioteca pública sobre tu investigación → Divulgación
+- Un contrato con un ayuntamiento para diseñar indicadores → Transferencia
+- El ayuntamiento cambia su plan de bibliotecas a partir de tus indicadores → Impacto
+- Un artículo de prensa sobre tus resultados → Divulgación
+- Una empresa licencia una herramienta que desarrollaste → Transferencia
+:::
+
+::: {.ordenar #ia-e10-cambio titulo="Ordena la cadena de la teoría del cambio"}
+1. Recursos
+2. Actividades
+3. Productos
+4. Resultados
+5. Impacto
+:::
+
+## Reto evaluable {#reto-e10}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 10 · Plan de impacto de tu investigación
+1. Elabora el mapa de actores de tu investigación (al menos seis actores).
+2. Construye una teoría del cambio con sus supuestos y las actividades que los aseguran.
+3. Define cuatro indicadores o evidencias de impacto y cómo los recogerás.
+4. Redacta el apartado de impacto de una propuesta (300 palabras).
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. Según Perkmann y colaboradores, la forma más frecuente de relación con empresas son las patentes. {{< torf false >}}
+2. Los contratos de investigación con entidades externas se regulan en España por el artículo {{< fitb "60" >}} de la LOSU
+3. El cambio que resulta del uso de los resultados es el {{< mcq "producto" "*impacto" "recurso" >}}
+4. En una teoría del cambio, las condiciones que deben cumplirse para pasar de un eslabón al siguiente son los {{< fitb "supuestos" ignorecase=true >}}
+5. A un actor con mucho interés y mucha influencia conviene {{< mcq "informarle una vez al año" "*implicarlo desde el diseño" "ignorarlo" >}}
+6. Una noticia en prensa demuestra por sí sola el impacto social. {{< torf false >}}
+7. Conviene recoger las evidencias de impacto desde el principio del proyecto. {{< torf true >}}
+8. ¿Qué evidencia de impacto es más sólida?
+
+{{< longmcq "Que el proyecto tuvo mucha atención en redes" "*Que una administración cita tus resultados en una norma que cambió su práctica" "Que publicaste en una revista de alto impacto" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- El compromiso académico (contratos, consultoría) es mucho más frecuente.
+- Antiguo artículo 83 de la LOU.
+- El producto es lo que entregas; el impacto, el cambio.
+- Hacen explícita la lógica del proyecto.
+- Son clave para que el cambio ocurra.
+- Es atención, no cambio.
+- Al final no recordarás los detalles.
+- Documenta un uso que produjo un cambio.
+:::

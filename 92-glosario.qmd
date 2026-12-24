@@ -152,3 +152,33 @@ Forma de dar retroalimentación en tres partes: situación, comportamiento obser
 
 ### Red de mentores {#gl-red-mentores}
 Conjunto de personas que cubren distintas necesidades de desarrollo, en lugar de un único mentor. → [Capítulo 8](08-mentoria.qmd)
+
+### Colaboración científica {#gl-colaboracion}
+Trabajo conjunto de investigadores para alcanzar un objetivo común; la coautoría es solo una medida parcial. → [Capítulo 9](09-colaboracion.qmd)
+
+### Capital social {#gl-capital-social}
+Acceso a información, oportunidades y apoyo que proporcionan las relaciones de una persona. → [Capítulo 9](09-colaboracion.qmd)
+
+### Agujero estructural {#gl-agujero}
+Hueco entre comunidades que no están conectadas; quien hace de puente accede a información nueva. → [Capítulo 9](09-colaboracion.qmd)
+
+### Acuerdo de consorcio {#gl-consorcio}
+Contrato que regula papeles, presupuesto, propiedad intelectual y salida de los socios de un proyecto colaborativo. → [Capítulo 9](09-colaboracion.qmd)
+
+### Acción COST {#gl-cost}
+Red europea de investigación abierta a cualquier investigador, que financia reuniones, estancias cortas y formación. → [Capítulo 9](09-colaboracion.qmd)
+
+### Transferencia del conocimiento {#gl-transferencia}
+Procesos por los que otros usan el conocimiento generado por la investigación: comercialización, contratos, asesoramiento, participación pública. → [Capítulo 10](10-transferencia.qmd)
+
+### Teoría del cambio {#gl-teoria-cambio}
+Descripción de la cadena que lleva de las actividades de un proyecto al impacto esperado, con los supuestos de cada paso. → [Capítulo 10](10-transferencia.qmd)
+
+### Mapa de actores {#gl-actores}
+Clasificación de los actores interesados según su interés en el tema y su influencia sobre el cambio. → [Capítulo 10](10-transferencia.qmd)
+
+### Contrato del artículo 60 {#gl-art60}
+Contrato de una universidad española con entidades públicas o privadas para trabajos científicos, técnicos o artísticos (artículo 60 de la LOSU, antiguo 83 de la LOU). → [Capítulo 10](10-transferencia.qmd)
+
+### Evidencia de impacto {#gl-evidencia-impacto}
+Documento o dato que demuestra el uso de los resultados de investigación y el cambio que produjo. → [Capítulo 10](10-transferencia.qmd)

@@ -1,0 +1,240 @@
+---
+engine: markdown
+---
+
+# Capítulo 9. Colaboración internacional y redes {#sec-cap9}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Explicar por qué la investigación se hace cada vez más en colaboración y qué costes tiene colaborar.
+- Diseñar una estrategia para construir una red internacional en las primeras etapas de la carrera: estancias, congresos, redes COST y consorcios.
+- Acordar por escrito las reglas de una colaboración (papeles, datos, autoría) y gestionarla con equidad.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Colaboración científica](92-glosario.qmd#gl-colaboracion) · [Capital social](92-glosario.qmd#gl-capital-social) · [Agujero estructural](92-glosario.qmd#gl-agujero) · [Acuerdo de consorcio](92-glosario.qmd#gl-consorcio) · [Acción COST](92-glosario.qmd#gl-cost)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Katz, J. S.; Martin, B. R. (1997). [What is research collaboration?](https://doi.org/10.1016/S0048-7333(96)00917-1) *Research Policy*, 26(1), 1-18.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @adams2013 — La «cuarta era» de la investigación: la colaboración internacional como motor de la ciencia más citada.
+- @wuchty2007 — Los equipos producen una proporción creciente del conocimiento y sus trabajos se citan más.
+
+## 1. Por qué colaboramos (y cuánto cuesta)
+
+@wuchty2007 mostraron que, en casi todas las disciplinas, los trabajos en equipo han ido sustituyendo a los individuales y reciben más citas. @adams2013 añadió que la colaboración **internacional** crece aún más deprisa: en muchos países, la mayoría de los artículos más citados tienen autores de varios países. Las razones son conocidas: acceso a datos, instrumentos o poblaciones que no tienes; combinar conocimientos complementarios; repartir el trabajo; y ganar visibilidad.
+
+Pero @katz1997 advierten de dos cosas. Primero, la **coautoría** es solo una medida parcial de la colaboración: hay colaboraciones que no acaban en un artículo conjunto y coautorías que apenas implican colaboración. Segundo, colaborar tiene **costes**: tiempo de coordinación, viajes, negociación de prioridades, malentendidos culturales y dependencia de otros para tus plazos.
+
+| Beneficio | Coste asociado |
+|---|---|
+| Acceso a datos, equipos o poblaciones | Negociar el acceso y las condiciones de uso |
+| Conocimientos complementarios | Tiempo para entender el lenguaje y los métodos del otro |
+| Más financiación (consorcios europeos) | Gestión administrativa y burocracia |
+| Visibilidad y más citas | Atribución difusa de tu contribución en la evaluación individual |
+
+: Beneficios y costes de la colaboración {#tbl-e9-costes}
+
+## 2. Redes y capital social
+
+Tu red de contactos es una forma de **capital social**: el acceso a información, oportunidades y apoyo que te dan tus relaciones. La teoría de redes distingue dos tipos de vínculos útiles:
+
+- **Vínculos fuertes** (tu grupo, tus colaboradores habituales): confianza y apoyo, pero información redundante, porque todos conocen a las mismas personas.
+- **Vínculos débiles y puentes**: personas de otros grupos, países o sectores que conectan comunidades que no se conocen entre sí. Ocupar esos **agujeros estructurales** da acceso a ideas y oportunidades nuevas.
+
+```{dot}
+//| label: fig-e9-red
+//| fig-width: 6
+//| fig-height: 3
+//| fig-cap: "Una red con un puente: la persona que conecta dos grupos accede a información que los demás no tienen."
+//| fig-alt: "Dos grupos densos de nodos, uno a la izquierda (tu grupo) y otro a la derecha (un grupo extranjero), unidos solo a través de un nodo central destacado que hace de puente."
+graph {
+  bgcolor="white"; pad=0.3; layout=neato; overlap=false; size="5.5,3";
+  node [shape=circle, style=filled, fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=9, width=0.45, fixedsize=true, label=""];
+  a1 [pos="0,1!"]; a2 [pos="0.8,1.6!"]; a3 [pos="0.8,0.4!"]; a4 [pos="-0.6,0.3!"];
+  b1 [pos="4,1!"]; b2 [pos="3.2,1.6!"]; b3 [pos="3.2,0.4!"]; b4 [pos="4.2,1.9!"]; ga [shape=plaintext, style="", label="Tu grupo", pos="0.2,-0.3!", width=1.2]; gb [shape=plaintext, style="", label="Grupo en otro país", pos="3.8,-0.3!", width=1.6];
+  t [label="Tú", pos="2,1!", fillcolor="#fff7e0", width=0.6];
+  a1 -- a2; a1 -- a3; a2 -- a3; a1 -- a4; a3 -- a4; b1 -- b2; b1 -- b3; b2 -- b3; b1 -- b4; b2 -- b4;
+  t -- a2; t -- a3; t -- b2; t -- b3;
+}
+```
+
+En la práctica, una red sana para quien empieza combina un núcleo de confianza (dirección, grupo) con **puentes** hacia otros países, disciplinas o sectores.
+
+## Laboratorio: el mapa de tu red {#lab-e9-red}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador; lo que escribes no sale de él
+:::
+
+Indica cuántas personas con las que has trabajado o colaboras activamente hay en cada categoría. El laboratorio calcula la diversidad de tu red y te sugiere dónde construir puentes.
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof r_grupo = rango("De tu propio grupo", [0, 20], {value: 6})
+viewof r_nac = rango("De otras instituciones españolas", [0, 20], {value: 3})
+viewof r_int = rango("De instituciones de otros países", [0, 20], {value: 1})
+viewof r_disc = rango("De otras disciplinas", [0, 20], {value: 1})
+viewof r_sector = rango("Fuera de la academia (empresas, administraciones, ONG)", [0, 20], {value: 0})
+```
+
+```{ojs}
+//| echo: false
+{
+  const cats = [["Tu grupo", r_grupo], ["Otras instituciones españolas", r_nac], ["Otros países", r_int], ["Otras disciplinas", r_disc], ["Fuera de la academia", r_sector]];
+  const tot = cats.reduce((s, c) => s + c[1], 0);
+  const d = html`<div role="status"></div>`;
+  if (!tot) { d.innerHTML = `<p class="lab-medio">Añade al menos una persona.</p>`; return d; }
+  const p = cats.map(c => c[1] / tot), H = -p.filter(x => x > 0).reduce((s, x) => s + x * Math.log(x), 0) / Math.log(cats.length);
+  const menor = cats.slice(1).sort((a, b) => a[1] - b[1])[0][0];
+  const pctGrupo = Math.round(100 * r_grupo / tot);
+  d.innerHTML = `<p>${tot} personas · el ${pctGrupo} % de tu propio grupo · diversidad (0-1): <strong>${H.toFixed(2).replace(".", ",")}</strong></p>
+    <p class="${H >= 0.75 ? "lab-bien" : H >= 0.45 ? "lab-medio" : "lab-mal"}">${H >= 0.75 ? "Red diversa, con puentes hacia varias comunidades." : H >= 0.45 ? "Red en construcción: tienes un núcleo y algunos puentes." : "Red muy concentrada: dependes de un solo círculo."}</p>
+    <p>Siguiente puente que podrías construir: <strong>${menor.toLowerCase()}</strong>.</p>`;
+  return d;
+}
+```
+:::
+
+## 3. Cómo construir una red internacional
+
+| Vía | Qué ofrece | Cuándo |
+|---|---|---|
+| **Congresos** | Conocer a gente y que te conozcan; mejor si presentas y si participas en grupos de trabajo | Desde el primer año de doctorado |
+| **Estancias de investigación** | Colaboración intensa durante semanas o meses; suelen acabar en publicaciones conjuntas | Doctorado y posdoctorado (ayudas de movilidad, Erasmus+, programas propios) |
+| **Acciones COST** | Redes europeas abiertas a cualquier investigador, con financiación para reuniones, estancias cortas y escuelas de formación | En cualquier etapa; se priorizan investigadores jóvenes |
+| **Marie Skłodowska-Curie (MSCA)** | Becas posdoctorales y redes doctorales con movilidad internacional | Posdoctorado; redes doctorales |
+| **Consorcios Horizonte Europa** | Proyectos de varios países con financiación grande | Tras consolidar contactos y experiencia |
+
+: Vías para internacionalizar tu investigación {#tbl-e9-vias}
+
+::: {.callout-tip}
+## La primera colaboración, pequeña
+Las colaboraciones más duraderas suelen empezar con algo pequeño y concreto: revisar un borrador, compartir un conjunto de datos, organizar juntos una sesión en un congreso o escribir un artículo corto. Sirve para comprobar que trabajáis bien juntos antes de una propuesta grande.
+:::
+
+## 4. Acordar las reglas antes de empezar
+
+Muchos conflictos en colaboraciones (capítulo 4) se deben a expectativas no explicitadas. Un **acuerdo de colaboración** (que en proyectos europeos se formaliza como **acuerdo de consorcio**) debería cubrir, aunque sea en un correo:
+
+1. **Objetivos y entregables**: qué se va a producir y en qué plazo.
+2. **Papeles y responsabilidades**: quién coordina, quién hace qué.
+3. **Datos**: quién los aporta, quién puede usarlos, dónde se guardan, cómo se compartirán al final (principios FAIR; véase la ampliación B de *Competencias digitales para el uso de la información*).
+4. **Autoría y orden**: criterios acordados de antemano (CRediT, capítulo 4).
+5. **Propiedad intelectual** y uso de los resultados, si hay posible explotación.
+6. **Comunicación**: frecuencia de reuniones, herramientas, idioma de trabajo, husos horarios.
+7. **Salida**: qué pasa si alguien deja el proyecto.
+
+## 5. Colaborar con equidad
+
+La colaboración internacional reproduce a veces desigualdades: investigadores de países con menos recursos aportan datos o trabajo de campo y quedan relegados en la autoría, el diseño o la financiación (lo que se ha llamado «ciencia en paracaídas»). Prácticas para evitarlo:
+
+- Implicar a todos los socios **desde el diseño** de la pregunta, no solo en la recogida de datos.
+- Repartir el **presupuesto** y los papeles visibles (coordinación, primera autoría, presentaciones).
+- Respetar la **soberanía de los datos** y la normativa local, y publicar en acceso abierto para que los resultados lleguen a los socios.
+- Reconocer el trabajo de todas las personas con criterios de autoría claros.
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## De la estancia al primer proyecto conjunto
+Una doctoranda de último año quiere internacionalizar su carrera.
+
+1. **Diagnóstico**: su red (laboratorio) tiene diez personas, siete de su grupo y ninguna fuera de España.
+2. **Elección de destino**: identifica con OpenAlex tres grupos europeos que publican sobre su tema y lee sus trabajos recientes; escribe al que mejor encaja con una propuesta concreta de colaboración, no con una petición genérica.
+3. **Estancia** de tres meses con una ayuda de movilidad; acuerdan antes por escrito qué datos usará y cómo se firmarán los artículos.
+4. **Continuidad**: se une a una acción COST en la que participa el grupo anfitrión y organiza una escuela de verano con jóvenes investigadores.
+5. **Resultado**: un artículo conjunto en preparación y una propuesta MSCA posdoctoral con el grupo anfitrión.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Haz una lista de diez personas de tu red profesional y clasifícalas en las categorías del laboratorio.
+
+::: {.webex-solution boton="Ver solución"}
+Si más de la mitad son de tu propio grupo, tu red está concentrada. Elige una categoría vacía y piensa en un paso concreto para los próximos seis meses (un congreso, una acción COST, una colaboración pequeña).
+:::
+
+**Intermedio.** Escribe un correo de 150 palabras a un investigador extranjero para proponerle una colaboración concreta.
+
+::: {.webex-solution boton="Ver solución"}
+Preséntate en una frase; menciona un trabajo suyo concreto y por qué se relaciona con el tuyo; propón algo acotado (compartir datos, una llamada de 20 minutos, una sesión conjunta en un congreso) y facilita la respuesta. Evita pedir de entrada una estancia o un puesto.
+:::
+
+**Avanzado.** Redacta un acuerdo de colaboración de una página para un proyecto real o imaginario con un socio internacional, con los siete puntos de la sección 4.
+
+::: {.webex-solution boton="Ver solución"}
+Comprueba que cada punto es específico (quién, qué, cuándo) y que el apartado de datos indica dónde se guardan y con qué licencia se compartirán. Revisa con tu servicio de investigación si hace falta un convenio formal.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-e9-vinculo titulo="¿Vínculo fuerte o puente?" categorias="Vínculo fuerte|Puente"}
+- Tu directora de tesis → Vínculo fuerte
+- Una investigadora de otro país que conociste en un grupo de trabajo de una acción COST → Puente
+- Un compañero de despacho de tu grupo → Vínculo fuerte
+- Una técnica de una administración pública interesada en tus resultados → Puente
+- El coautor de todos tus artículos → Vínculo fuerte
+:::
+
+::: {.ordenar #ia-e9-pasos titulo="Ordena los pasos de una nueva colaboración"}
+1. Identificar grupos afines leyendo su trabajo
+2. Proponer algo pequeño y concreto
+3. Acordar por escrito papeles, datos y autoría
+4. Trabajar juntos en el primer resultado
+5. Plantear un proyecto más ambicioso
+:::
+
+## Reto evaluable {#reto-e9}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 9 · Tu plan de internacionalización
+1. Haz el mapa de tu red con el laboratorio y describe sus fortalezas y huecos.
+2. Identifica tres grupos o personas extranjeras con los que colaborar y justifica la elección con su producción reciente.
+3. Elige dos vías de la tabla de la sección 3 y planifica los próximos 18 meses (convocatorias, fechas, objetivos).
+4. Redacta el borrador de acuerdo de colaboración para la colaboración más prometedora.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. Según Katz y Martin, la coautoría es una medida completa de la colaboración. {{< torf false >}}
+2. Los vínculos que conectan comunidades que no se conocen entre sí se llaman {{< mcq "vínculos fuertes" "*puentes" "nodos aislados" >}}
+3. Ocupar un agujero {{< fitb "estructural" ignorecase=true >}} da acceso a información nueva
+4. Las redes europeas abiertas a investigadores de cualquier etapa con financiación para reuniones y estancias cortas son las acciones {{< fitb "COST" ignorecase=true >}}
+5. En los proyectos europeos, las reglas entre socios se formalizan en un acuerdo de {{< mcq "confidencialidad" "*consorcio" "licencia" >}}
+6. Conviene acordar la autoría al final del proyecto, cuando se conocen las contribuciones. {{< torf false >}}
+7. La colaboración en la que los socios con menos recursos solo aportan datos y quedan relegados se ha llamado ciencia en {{< fitb "paracaídas" "paracaidas" ignorecase=true >}}
+8. ¿Cuál es una buena forma de empezar una colaboración nueva?
+
+{{< longmcq "Proponer de entrada un gran proyecto europeo" "*Proponer algo pequeño y concreto, como compartir datos o una sesión conjunta" "Pedir directamente una estancia larga" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Hay colaboraciones sin coautoría y coautorías sin colaboración.
+- Conectan comunidades distintas.
+- Concepto de la teoría de redes.
+- *European Cooperation in Science and Technology*.
+- Regula papeles, presupuesto y propiedad intelectual.
+- Los criterios se acuerdan al principio, aunque el orden pueda revisarse.
+- *Parachute science*.
+- Permite comprobar que trabajáis bien juntos.
+:::
