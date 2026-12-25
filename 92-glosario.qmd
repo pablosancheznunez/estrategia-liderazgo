@@ -182,3 +182,60 @@ Contrato de una universidad española con entidades públicas o privadas para tr
 
 ### Evidencia de impacto {#gl-evidencia-impacto}
 Documento o dato que demuestra el uso de los resultados de investigación y el cambio que produjo. → [Capítulo 10](10-transferencia.qmd)
+
+### Cultura de investigación {#gl-cultura}
+Valores, expectativas y costumbres de un grupo o institución que orientan cómo se hace y se reconoce la investigación. → [Capítulo 11](11-etica.qmd)
+
+### Clima de integridad {#gl-clima-integridad}
+Percepción compartida de cómo se valoran y apoyan las buenas prácticas de investigación en un entorno. → [Capítulo 11](11-etica.qmd)
+
+### Prácticas de investigación cuestionables {#gl-pic}
+Conductas que no llegan a ser faltas graves pero perjudican la fiabilidad de la investigación, como la autoría regalada o informar solo de los análisis favorables. → [Capítulo 11](11-etica.qmd)
+
+### Acuerdo de grupo {#gl-acuerdo-grupo}
+Documento breve y revisado periódicamente que hace explícitas las normas de un grupo sobre autoría, datos, errores y trato. → [Capítulo 11](11-etica.qmd)
+
+### Liderazgo ético {#gl-liderazgo-etico}
+Liderazgo que da ejemplo, comunica expectativas claras y protege a quien comunica errores o problemas. → [Capítulo 11](11-etica.qmd)
+
+### Gestión del tiempo {#gl-gestion-tiempo}
+Conductas de evaluación, planificación y seguimiento del uso del tiempo para alcanzar objetivos. → [Capítulo 12](12-tiempo.qmd)
+
+### Bloque protegido {#gl-bloque}
+Franja del calendario reservada para el trabajo profundo, sin reuniones ni correo. → [Capítulo 12](12-tiempo.qmd)
+
+### Trabajo profundo {#gl-trabajo-profundo}
+Trabajo que exige concentración sostenida, como escribir, analizar o diseñar un estudio. → [Capítulo 12](12-tiempo.qmd)
+
+### Falacia de la planificación {#gl-falacia-planificacion}
+Tendencia a subestimar el tiempo que llevarán las propias tareas aunque tareas parecidas se hayan retrasado antes. → [Capítulo 12](12-tiempo.qmd)
+
+### Diversidad {#gl-diversidad}
+Variedad de perfiles en un equipo: género, origen, disciplina, trayectoria, edad o discapacidad, entre otros. → [Capítulo 13](13-diversidad.qmd)
+
+### Equidad {#gl-equidad}
+Igualdad real de oportunidades, que puede exigir apoyos distintos según el punto de partida. → [Capítulo 13](13-diversidad.qmd)
+
+### Inclusión {#gl-inclusion}
+Condiciones para que todas las personas de un equipo participen, sean escuchadas y reciban reconocimiento. → [Capítulo 13](13-diversidad.qmd)
+
+### Homofilia {#gl-homofilia}
+Tendencia a relacionarse y colaborar con personas parecidas a uno mismo. → [Capítulo 13](13-diversidad.qmd)
+
+### Índice de Blau {#gl-blau}
+Medida de heterogeneidad de una variable categórica: uno menos la suma de los cuadrados de las proporciones. → [Capítulo 13](13-diversidad.qmd)
+
+### Acreditación {#gl-acreditacion}
+Evaluación de la trayectoria por la ANECA o una agencia autonómica que habilita para concursar a plazas de profesorado. → [Capítulo 14](14-evaluacion-carrera.qmd)
+
+### Sexenio {#gl-sexenio}
+Reconocimiento de la actividad investigadora o de transferencia de un periodo de seis años, evaluado por la CNEAI. → [Capítulo 14](14-evaluacion-carrera.qmd)
+
+### CV narrativo {#gl-cv-narrativo}
+Currículo que describe con texto y evidencias las contribuciones en varios ámbitos, en lugar de solo listas e indicadores. → [Capítulo 14](14-evaluacion-carrera.qmd)
+
+### Reforma de la evaluación {#gl-reforma}
+Movimiento (DORA, CoARA) para evaluar la investigación con juicio de pares y uso responsable de indicadores, reconociendo contribuciones diversas. → [Capítulo 14](14-evaluacion-carrera.qmd)
+
+### Manifiesto de Leiden {#gl-leiden}
+Diez principios para el uso responsable de indicadores bibliométricos en la evaluación. → [Capítulo 14](14-evaluacion-carrera.qmd)

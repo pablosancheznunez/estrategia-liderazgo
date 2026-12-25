@@ -1,0 +1,184 @@
+---
+engine: markdown
+---
+
+# Capítulo 12. Gestión del tiempo y prioridades {#sec-cap12}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Conocer lo que dice la evidencia sobre la eficacia de la gestión del tiempo.
+- Distinguir lo urgente de lo importante y proteger el tiempo para la investigación.
+- Diseñar una semana tipo realista que equilibre investigación, docencia, gestión y descanso.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Gestión del tiempo](92-glosario.qmd#gl-gestion-tiempo) · [Matriz de Eisenhower](92-glosario.qmd#gl-eisenhower) · [Bloque protegido](92-glosario.qmd#gl-bloque) · [Trabajo profundo](92-glosario.qmd#gl-trabajo-profundo) · [Falacia de la planificación](92-glosario.qmd#gl-falacia-planificacion)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Aeon, B.; Faber, A.; Panaccio, A. (2021). [Does time management work? A meta-analysis](https://doi.org/10.1371/journal.pone.0245066). *PLoS ONE*, 16(1), e0245066.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @claessens2007 — Revisión clásica de la investigación sobre gestión del tiempo: define el concepto como conductas de evaluación, planificación y seguimiento del uso del tiempo, y distingue sus efectos sobre el bienestar y sobre el rendimiento.
+
+## 1. Qué dice la evidencia
+
+@claessens2007 definen la **gestión del tiempo** como un conjunto de conductas para usar el tiempo de forma eficaz: evaluar cómo se usa, planificar y fijar prioridades, y hacer seguimiento. El metaanálisis de @aeon2021, con datos de 158 muestras, encontró que la gestión del tiempo se asocia de forma moderada con el rendimiento laboral y académico y de forma más clara con el **bienestar** (más satisfacción y menos estrés). Es decir: gestionar el tiempo no hace milagros con la productividad, pero ayuda a trabajar con menos angustia.
+
+::: {.callout-note}
+## La trampa de la productividad
+En la carrera investigadora siempre hay más tareas que tiempo. El objetivo no es hacerlo todo, sino **elegir** qué hacer, hacerlo con atención y decir que no a lo demás sin culpa.
+:::
+
+## 2. Urgente frente a importante, y la falacia de la planificación
+
+En el capítulo 2 viste la **matriz de Eisenhower** y analizaste a qué dedicas tu semana. Aquí damos un paso más: el cuadrante de lo **importante y no urgente** (escribir el artículo, aprender un método, pensar la próxima línea) se aplaza porque no tiene plazo inmediato, y cuando por fin se planifica, se planifica mal.
+
+La **falacia de la planificación** es la tendencia a subestimar el tiempo que llevarán nuestras propias tareas aunque sepamos que tareas parecidas se retrasaron en el pasado. La corrección más sencilla es empírica: comparar lo que estimamos con lo que tardamos realmente y aplicar ese factor a las estimaciones nuevas.
+
+## 3. Proteger el tiempo de investigación
+
+- **Bloques protegidos**: dos o tres franjas de 90-120 minutos a la semana, en el calendario, sin correo ni reuniones, para el **trabajo profundo**.
+- **Agrupar** las tareas superficiales (correo, trámites) en una o dos franjas diarias.
+- **Una lista de tareas**, no varias, revisada cada semana: qué es importante esta semana.
+- **Estimar y comparar**: anota cuánto crees que tardarás y cuánto tardas, y corrige con tu factor (laboratorio).
+- **Decir que no** con una alternativa: «Este mes no puedo revisar el artículo; puedo en marzo o recomendarte a otra persona».
+
+## Laboratorio: corrige tus estimaciones {#lab-e12-estimar}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · cálculo en tu navegador
+:::
+
+Piensa en tres tareas parecidas que terminaste hace poco (por ejemplo, escribir una sección de un artículo). Indica cuánto estimaste y cuánto tardaste, en horas. Después, indica la estimación de la tarea nueva.
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof t12e1 = rango("Tarea 1 · estimado (h)", [1, 60], {value: 6})
+viewof t12r1 = rango("Tarea 1 · real (h)", [1, 120], {value: 11})
+viewof t12e2 = rango("Tarea 2 · estimado (h)", [1, 60], {value: 10})
+viewof t12r2 = rango("Tarea 2 · real (h)", [1, 120], {value: 14})
+viewof t12e3 = rango("Tarea 3 · estimado (h)", [1, 60], {value: 4})
+viewof t12r3 = rango("Tarea 3 · real (h)", [1, 120], {value: 7})
+viewof t12nueva = rango("Tarea nueva · tu estimación (h)", [1, 100], {value: 20})
+viewof t12sem = rango("Horas de bloques protegidos por semana", [1, 20], {value: 4})
+```
+
+```{ojs}
+//| echo: false
+{
+  const fac = (t12r1 + t12r2 + t12r3) / (t12e1 + t12e2 + t12e3);
+  const corr = t12nueva * fac, sem = Math.ceil(corr / t12sem);
+  const f = x => x.toFixed(1).replace(".", ",");
+  const d = html`<div role="status"></div>`;
+  d.innerHTML = `<p>Tu factor de corrección: <strong>${f(fac)}</strong> (tardas ${f(fac)} veces lo que estimas)
+    <span class="${fac <= 1.2 ? "lab-bien" : fac <= 1.6 ? "lab-medio" : "lab-mal"}">${fac <= 1.2 ? "estimas bien" : fac <= 1.6 ? "subestimas algo" : "subestimas mucho"}</span></p>
+    <p>La tarea nueva llevará unas <strong>${f(corr)} h</strong> en lugar de ${t12nueva} h: unas <strong>${sem} semanas</strong> con ${t12sem} h de bloques protegidos por semana. Usa esta fecha al comprometerte con un plazo.</p>`;
+  return d;
+}
+```
+:::
+
+## 4. Una semana tipo
+
+Una **semana tipo** es una plantilla que reserva de antemano los bloques de cada actividad. No se cumple al pie de la letra, pero hace visible lo que falta y facilita decir que no. Revísala al empezar cada cuatrimestre, porque la carga docente y de gestión cambia.
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Una profesora sin tiempo para escribir
+Una profesora ayudante doctora lleva un año sin terminar un artículo. Su semana: 16 h de docencia, 12 h de reuniones y gestión, 10 h de correo y 4 h de investigación dispersas.
+
+1. **Diagnóstico**: la investigación de fondo ocupa el 10 % y siempre queda para «cuando haya tiempo».
+2. **Medidas**: dos bloques protegidos de dos horas los martes y jueves por la mañana; correo a las 12 y a las 17; rechaza una comisión no obligatoria.
+3. **Resultado**: 8 h semanales de escritura y el artículo enviado en tres meses.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Clasifica tus diez tareas pendientes en la matriz de Eisenhower.
+
+::: {.webex-solution boton="Ver solución"}
+Si el cuadrante de importante y no urgente está vacío, probablemente no estás anotando las tareas de fondo (escribir, formarte, planificar). Añádelas.
+:::
+
+**Intermedio.** Durante dos semanas, anota la estimación y la duración real de cada tarea de más de una hora, y calcula tu factor de corrección.
+
+::: {.webex-solution boton="Ver solución"}
+Si el factor es mayor que 1,5, revisa qué tareas se desvían más: suelen ser las de escritura y las que dependen de otras personas.
+:::
+
+**Avanzado.** Diseña tu semana tipo con al menos dos bloques protegidos y escribe tres frases para decir que no.
+
+::: {.webex-solution boton="Ver solución"}
+Las frases deben ofrecer una alternativa: otra fecha, otra persona o una participación más acotada.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-e12-matriz titulo="¿En qué cuadrante va?" categorias="Hacer ahora|Planificar|Delegar o acotar|Eliminar"}
+- Enviar la solicitud que cierra mañana → Hacer ahora
+- Escribir el artículo de la tesis → Planificar
+- Responder a una consulta administrativa sencilla → Delegar o acotar
+- Revisar las redes sociales entre tareas → Eliminar
+:::
+
+::: {.ordenar #ia-e12-pasos titulo="Ordena el proceso de gestión del tiempo"}
+1. Registrar cómo se usa el tiempo
+2. Fijar las prioridades de la semana
+3. Reservar bloques protegidos en el calendario
+4. Hacer seguimiento de lo planificado y lo real
+5. Ajustar la semana tipo
+:::
+
+## Reto evaluable {#reto-e12}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 12 · Tu semana tipo
+1. Registra una semana real por franjas de una hora.
+2. Analízala con la matriz de Eisenhower y calcula tu factor de corrección con el laboratorio.
+3. Diseña tu semana tipo con bloques protegidos.
+4. Aplícala dos semanas y escribe qué funcionó y qué ajustarás.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. La matriz que cruza lo urgente y lo importante es la matriz de {{< fitb "Eisenhower" ignorecase=true >}}
+2. Según Aeon y colaboradores, la gestión del tiempo se asocia sobre todo con el bienestar. {{< torf true >}}
+3. El cuadrante que más se descuida en investigación es {{< mcq "urgente e importante" "*importante y no urgente" "urgente y no importante" >}}
+4. Conviene revisar el correo continuamente para no perder nada. {{< torf false >}}
+5. Un bloque protegido es {{< mcq "una reunión semanal" "*una franja sin interrupciones para el trabajo profundo" "una pausa para descansar" >}}
+6. La tendencia a subestimar lo que tardan nuestras tareas es la falacia de la planificación. {{< torf true >}}
+7. La semana tipo debe cumplirse al pie de la letra. {{< torf false >}}
+8. ¿Cómo decir que no de forma eficaz?
+
+{{< longmcq "Sin dar explicaciones" "*Ofreciendo una alternativa: otra fecha, otra persona o una participación menor" "Aceptando y no cumpliendo" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Urgente e importante.
+- Y de forma moderada con el rendimiento.
+- No tiene plazo inmediato.
+- Mejor agruparlo.
+- Para escribir y pensar.
+- Por eso conviene medir.
+- Es una plantilla.
+- Mantiene la relación.
+:::

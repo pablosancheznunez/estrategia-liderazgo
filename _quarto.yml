@@ -52,6 +52,10 @@ book:
     - 08-mentoria.qmd
     - 09-colaboracion.qmd
     - 10-transferencia.qmd
+    - 11-etica.qmd
+    - 12-tiempo.qmd
+    - 13-diversidad.qmd
+    - 14-evaluacion-carrera.qmd
   appendices:
   - 90-herramientas.qmd
   - 94-laboratorio.qmd

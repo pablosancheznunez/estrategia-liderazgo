@@ -1,0 +1,197 @@
+---
+engine: markdown
+---
+
+# Capítulo 13. Diversidad, equidad e inclusión en los equipos {#sec-cap13}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Conocer la evidencia sobre la relación entre diversidad, colaboración y creatividad científica.
+- Distinguir diversidad, equidad e inclusión, y medir la diversidad de un equipo.
+- Aplicar prácticas inclusivas en la selección, las reuniones y el reconocimiento.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Diversidad](92-glosario.qmd#gl-diversidad) · [Equidad](92-glosario.qmd#gl-equidad) · [Inclusión](92-glosario.qmd#gl-inclusion) · [Homofilia](92-glosario.qmd#gl-homofilia) · [Índice de Blau](92-glosario.qmd#gl-blau)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Hofstra, B.; Kulkarni, V. V.; Munoz-Najar Galvez, S.; He, B.; Jurafsky, D.; McFarland, D. A. (2020). [The diversity–innovation paradox in science](https://doi.org/10.1073/pnas.1915378117). *Proceedings of the National Academy of Sciences*, 117(17), 9284-9291.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @freeman2015 — Los coautores de Estados Unidos tienden a colaborar con personas de su mismo origen étnico, y los artículos con autorías más diversas reciben, en promedio, más citas.
+
+## 1. Tres conceptos distintos
+
+| Concepto | Pregunta | Ejemplo en un grupo |
+|---|---|---|
+| **Diversidad** | ¿Quién está? | Variedad de género, origen, disciplina, trayectoria, edad o discapacidad |
+| **Equidad** | ¿Tienen todos las mismas oportunidades? | Criterios de selección y de promoción transparentes; apoyo a quien parte con desventaja |
+| **Inclusión** | ¿Todos pueden participar y ser escuchados? | Reuniones en las que intervienen todas las personas; reconocimiento justo |
+
+: Diversidad, equidad e inclusión {#tbl-e13-dei}
+
+Un equipo puede ser diverso y no inclusivo: si las personas de perfiles minoritarios no participan en las decisiones ni reciben reconocimiento, la diversidad no aporta y tiende a desaparecer, porque esas personas abandonan.
+
+## 2. Lo que dice la evidencia
+
+@freeman2015 analizaron millones de artículos con autores en Estados Unidos y encontraron **homofilia**: tendemos a colaborar con personas parecidas a nosotros. Los artículos con autorías étnicamente más diversas se publicaban en revistas de más impacto y recibían más citas.
+
+@hofstra2020 estudiaron casi todas las tesis doctorales de Estados Unidos de casi cuatro décadas y describieron una **paradoja**: los doctorandos de grupos infrarrepresentados introducían conceptos nuevos con más frecuencia, pero sus innovaciones eran adoptadas por otros con menos frecuencia y su carrera académica posterior era menos exitosa. La diversidad aporta innovación, pero el sistema no siempre la reconoce.
+
+::: {.callout-note}
+## Correlación y causalidad
+Estos estudios son observacionales: muestran asociaciones robustas, no que la diversidad cause por sí misma más citas. Pero refuerzan una idea práctica: los equipos cerrados en perfiles homogéneos pierden ideas y talento.
+:::
+
+## 3. Medir la diversidad de un equipo
+
+El **índice de Blau** mide la heterogeneidad de una variable categórica: $B = 1 - \sum p_k^2$, donde $p_k$ es la proporción de personas en la categoría $k$. Vale 0 si todos están en la misma categoría y se acerca a $1 - 1/K$ cuando las $K$ categorías están igualmente representadas.
+
+## Laboratorio: el índice de Blau de tu equipo {#lab-e13-blau}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · cálculo en tu navegador
+:::
+
+Indica cuántas personas de tu equipo hay en cada disciplina de origen (o en cualquier otra variable categórica: género, país, etapa de la carrera).
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof b13a = rango("Categoría A (p. ej., Documentación)", [0, 20], {value: 6})
+viewof b13b = rango("Categoría B (p. ej., Informática)", [0, 20], {value: 1})
+viewof b13c = rango("Categoría C (p. ej., Sociología)", [0, 20], {value: 1})
+viewof b13d = rango("Categoría D (p. ej., Comunicación)", [0, 20], {value: 0})
+```
+
+```{ojs}
+//| echo: false
+{
+  const n = [b13a, b13b, b13c, b13d], tot = n.reduce((a, b) => a + b, 0);
+  const d = html`<div role="status"></div>`;
+  if (!tot) { d.innerHTML = "<p>Introduce al menos una persona.</p>"; return d; }
+  const blau = 1 - n.reduce((s, x) => s + (x / tot) ** 2, 0), k = n.filter(x => x > 0).length, max = 1 - 1 / 4;
+  const f = x => x.toFixed(2).replace(".", ",");
+  d.innerHTML = `<p>Equipo de <strong>${tot}</strong> personas en <strong>${k}</strong> categorías. Índice de Blau: <strong>${f(blau)}</strong> (máximo con cuatro categorías: ${f(max)}).</p>
+    <p class="${blau >= 0.5 ? "lab-bien" : blau >= 0.3 ? "lab-medio" : "lab-mal"}">${blau >= 0.5 ? "Equipo heterogéneo: cuida la inclusión para que todos los perfiles participen." : blau >= 0.3 ? "Heterogeneidad moderada." : "Equipo muy homogéneo en esta variable: piensa en qué perfiles podrían aportar."}</p>
+    <p class="small">El índice mide quién está, no si todos participan: la inclusión se observa en las reuniones, las autorías y las decisiones.</p>`;
+  return d;
+}
+```
+:::
+
+## 4. Prácticas inclusivas
+
+| Ámbito | Práctica |
+|---|---|
+| **Selección** | Criterios publicados antes de leer candidaturas; comités diversos; difundir las plazas fuera de la red habitual |
+| **Reuniones** | Orden del día previo; turnos de palabra; recoger ideas por escrito antes de debatir; horarios compatibles con los cuidados |
+| **Reconocimiento** | Autoría con CRediT; reparto equitativo de tareas visibles (congresos, proyectos) y de tareas invisibles (gestión, cuidados del grupo) |
+| **Accesibilidad** | Materiales accesibles, adaptación de puestos, opciones de participación a distancia |
+| **Lengua** | Glosarios y paciencia con quien trabaja en una segunda lengua |
+
+: Prácticas inclusivas en un grupo de investigación {#tbl-e13-practicas}
+
+::: {.callout-tip}
+## Las tareas invisibles
+Organizar seminarios, tutorizar a recién llegados o atender comisiones consume tiempo y apenas cuenta en la evaluación. Si recaen siempre en las mismas personas, a menudo mujeres o personal en etapas tempranas, la falta de equidad se acumula. Repártelas y hazlas visibles.
+:::
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Un grupo que no consigue retener talento
+Un grupo de ocho personas, siete de la misma disciplina, pierde en dos años a las dos investigadoras extranjeras que había incorporado.
+
+1. **Diagnóstico**: las reuniones eran en español rápido y sin orden del día; las decisiones se tomaban en conversaciones informales; las tareas de gestión recaían en ellas.
+2. **Medidas**: orden del día con documentos previos, ronda de intervenciones, actas en español sencillo y resumen en inglés, reparto rotatorio de la gestión.
+3. **Seguimiento**: una breve encuesta anónima anual sobre inclusión.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Calcula a mano el índice de Blau de un equipo de cuatro personas con dos categorías al 50 %.
+
+::: {.webex-solution boton="Ver solución"}
+$B = 1 - (0{,}5^2 + 0{,}5^2) = 0{,}5$, el máximo posible con dos categorías.
+:::
+
+**Intermedio.** Revisa el reparto de tareas visibles e invisibles de tu grupo en el último año.
+
+::: {.webex-solution boton="Ver solución"}
+Haz una tabla con personas en filas y tareas en columnas (congresos, proyectos liderados, comisiones, tutorías, organización). Busca desequilibrios sistemáticos.
+:::
+
+**Avanzado.** Propón tres cambios en el procedimiento de selección de la próxima persona contratada en tu grupo.
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: criterios y pesos publicados antes de la convocatoria, difusión en redes de otros países y disciplinas, y una entrevista estructurada igual para todas las candidaturas.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-e13-concepto titulo="¿Diversidad, equidad o inclusión?" categorias="Diversidad|Equidad|Inclusión"}
+- El equipo tiene personas de cinco países → Diversidad
+- Los criterios de promoción se publican y se aplican igual a todos → Equidad
+- En las reuniones intervienen todas las personas → Inclusión
+- Se ofrece apoyo a quien se incorpora desde otra disciplina → Equidad
+:::
+
+::: {.clasificar #ia-e13-practica titulo="¿Práctica inclusiva o excluyente?" categorias="Inclusiva|Excluyente"}
+- Decidir en conversaciones informales de pasillo → Excluyente
+- Recoger ideas por escrito antes de debatir → Inclusiva
+- Reuniones siempre a las 19 h → Excluyente
+- Repartir por turnos la organización de seminarios → Inclusiva
+:::
+
+## Reto evaluable {#reto-e13}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 13 · Diagnóstico de inclusión
+1. Calcula el índice de Blau de tu grupo en dos variables.
+2. Analiza el reparto de tareas visibles e invisibles.
+3. Identifica dos prácticas excluyentes y propón alternativas.
+4. Diseña un plan de seis meses con indicadores de seguimiento.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Usa datos agregados y anónimos; no identifiques a personas concretas. Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. La tendencia a colaborar con personas parecidas se llama {{< fitb "homofilia" ignorecase=true >}}
+2. Un equipo diverso es necesariamente inclusivo. {{< torf false >}}
+3. Hofstra y colaboradores describieron que las innovaciones de grupos infrarrepresentados {{< mcq "no existían" "*eran menos adoptadas por otros" "eran más premiadas" >}}
+4. El índice de Blau vale 0 cuando todos están en la misma categoría. {{< torf true >}}
+5. La equidad se refiere a {{< mcq "quién está en el equipo" "*la igualdad de oportunidades" "el número de reuniones" >}}
+6. Los estudios citados demuestran que la diversidad causa por sí misma más citas. {{< torf false >}}
+7. Repartir las tareas invisibles contribuye a la equidad. {{< torf true >}}
+8. ¿Por qué un equipo diverso puede perder a sus miembros minoritarios?
+
+{{< longmcq "Por casualidad" "*Porque si no hay inclusión no participan ni reciben reconocimiento" "Porque la diversidad reduce la productividad" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Freeman y Huang la documentaron en coautoría.
+- Inclusión es participar y ser escuchado.
+- La paradoja diversidad-innovación.
+- No hay heterogeneidad.
+- Diversidad es quién está; inclusión, si participa.
+- Son asociaciones observacionales.
+- Las tareas no visibles también cuentan.
+- La exclusión empuja al abandono.
+:::

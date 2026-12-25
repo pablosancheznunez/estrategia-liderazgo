@@ -1,0 +1,207 @@
+---
+engine: markdown
+---
+
+# Capítulo 11. Ética del liderazgo y cultura de investigación {#sec-cap11}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Entender por qué la cultura de un grupo influye en la integridad de la investigación tanto como las normas.
+- Identificar las prácticas de liderazgo que favorecen o erosionan el clima de integridad.
+- Diseñar acuerdos de grupo sobre autoría, datos, errores y trato entre personas.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Cultura de investigación](92-glosario.qmd#gl-cultura) · [Clima de integridad](92-glosario.qmd#gl-clima-integridad) · [Prácticas de investigación cuestionables](92-glosario.qmd#gl-pic) · [Acuerdo de grupo](92-glosario.qmd#gl-acuerdo-grupo) · [Liderazgo ético](92-glosario.qmd#gl-liderazgo-etico)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Antes, A. L.; Mart, A.; DuBois, J. M. (2016). [Are leadership and management essential for good research? An interview study of genetic researchers](https://doi.org/10.1177/1556264616668775). *Journal of Empirical Research on Human Research Ethics*, 11(5), 408-423.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @haven2019 — En una encuesta a investigadores de Ámsterdam, la percepción del clima de integridad variaba según la categoría profesional y la disciplina: el clima no se vive igual en todos los niveles de un mismo centro.
+
+## 1. Más allá de las normas
+
+Los códigos de integridad definen las faltas graves (invención, falsificación y plagio), pero la mayoría de los problemas cotidianos son **prácticas de investigación cuestionables**: autorías regaladas, análisis repetidos hasta encontrar un resultado significativo, datos mal documentados o presión para publicar deprisa. Que aparezcan o no depende en gran parte de la **cultura de investigación**: los valores, las expectativas y las costumbres de un grupo, un departamento o una institución.
+
+@antes2016 entrevistaron a investigadores de genética reconocidos por sus buenas prácticas y encontraron que describían el liderazgo y la gestión del laboratorio como parte esencial de la buena investigación: comunicar expectativas claras, supervisar de cerca los datos, crear un ambiente en el que se pueden comunicar errores y dedicar tiempo a formar al equipo.
+
+| Práctica de liderazgo | Efecto en la cultura |
+|---|---|
+| Explicar las expectativas sobre datos, autoría y plazos | Menos malentendidos y conflictos |
+| Revisar los datos brutos y los análisis con el equipo | Los errores se detectan pronto |
+| Reaccionar bien ante un error comunicado | Se comunican más errores |
+| Reconocer la calidad, no solo la cantidad | Menos presión para recortar |
+| Dar ejemplo en la propia conducta | Las normas se vuelven creíbles |
+
+: Prácticas de liderazgo y cultura {#tbl-e11-practicas}
+
+## 2. El clima de integridad
+
+El **clima de integridad** es la percepción compartida de cómo se valoran y se apoyan las buenas prácticas en un entorno. @haven2019 mostraron que el personal en formación y el personal senior de un mismo centro pueden percibirlo de forma distinta: quien lidera suele verlo más favorable que quien está en los niveles con menos poder. Por eso conviene **preguntar** al equipo, no suponer.
+
+```{dot}
+//| label: fig-e11-clima
+//| fig-cap: "Cómo el liderazgo influye en la integridad a través de la cultura."
+//| fig-alt: "Diagrama de izquierda a derecha: liderazgo (ejemplo, expectativas, reacción ante errores) influye en la cultura y el clima de integridad, que influye en las prácticas cotidianas, que influyen en la calidad de la investigación. Una flecha de los incentivos institucionales también llega a la cultura."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=10];
+  edge [color="#45433f"];
+  l [label="Liderazgo\nejemplo · expectativas\nreacción ante errores"];
+  i [label="Incentivos\ninstitucionales", fillcolor="#fff7e0"];
+  c [label="Cultura y clima\nde integridad"];
+  p [label="Prácticas\ncotidianas"];
+  q [label="Calidad de la\ninvestigación", fillcolor="#eaf6ef"];
+  l -> c; i -> c; c -> p; p -> q;
+}
+```
+
+## Laboratorio: el termómetro del clima de tu grupo {#lab-e11-clima}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · cálculo en tu navegador
+:::
+
+Valora de 1 (nada) a 5 (totalmente) cada afirmación sobre tu grupo. Es una reflexión personal inspirada en las dimensiones del clima de integridad, no un instrumento validado.
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof e11a = rango("Las expectativas sobre autoría están claras desde el principio", [1, 5], {value: 3})
+viewof e11b = rango("Se puede comunicar un error sin miedo", [1, 5], {value: 3})
+viewof e11c = rango("Los datos y el código se documentan y se revisan", [1, 5], {value: 3})
+viewof e11d = rango("Se valora la calidad por encima de la cantidad", [1, 5], {value: 3})
+viewof e11e = rango("Los plazos permiten hacer bien el trabajo", [1, 5], {value: 3})
+```
+
+```{ojs}
+//| echo: false
+{
+  const v = [["autoría", e11a], ["comunicación de errores", e11b], ["documentación de datos", e11c], ["calidad", e11d], ["plazos", e11e]];
+  const media = v.reduce((s, x) => s + x[1], 0) / v.length;
+  const debil = v.filter(x => x[1] <= 2).map(x => x[0]);
+  const d = html`<div role="status"></div>`;
+  d.innerHTML = `<p>Media: <strong>${media.toFixed(1).replace(".", ",")}</strong> sobre 5
+    <span class="${media >= 4 ? "lab-bien" : media >= 3 ? "lab-medio" : "lab-mal"}">(${media >= 4 ? "clima favorable" : media >= 3 ? "clima mejorable" : "clima con riesgos"})</span></p>
+    <p>${debil.length ? "Puntos débiles: <strong>" + debil.join(", ") + "</strong>. Empieza por un acuerdo de grupo sobre ellos." : "Ningún aspecto por debajo de 3. Pregunta al resto del equipo: quien lidera suele ver el clima más favorable."}</p>`;
+  return d;
+}
+```
+:::
+
+## 3. Acuerdos de grupo
+
+Un **acuerdo de grupo** es un documento breve, revisado cada año, que hace explícitas las normas que suelen darse por supuestas:
+
+- **Autoría**: criterios (por ejemplo, la taxonomía CRediT), orden y cuándo se decide.
+- **Datos y código**: dónde se guardan, cómo se documentan y quién revisa los análisis.
+- **Errores**: cómo se comunican y qué ocurre después (corrección, no castigo).
+- **Trato y conflictos**: horarios, comunicación fuera de horas, a quién acudir.
+- **Formación**: qué se espera que aprenda cada persona y con qué apoyo.
+
+::: {.callout-important}
+## Cuando el problema eres tú o tu superior
+Si detectas una posible mala conducta, documenta los hechos, consulta la comisión de integridad o de ética de tu institución y conoce sus canales de denuncia confidencial. Liderar con ética incluye proteger a las personas con menos poder que comunican un problema.
+:::
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Un desacuerdo sobre autoría
+Una doctoranda descubre al enviar un artículo que un investigador que no ha participado figura como segundo autor «por cortesía».
+
+1. **Diagnóstico**: no existía un acuerdo previo y la práctica se consideraba normal en el grupo.
+2. **Conversación**: la investigadora principal escucha a la doctoranda y revisa con el equipo los criterios de autoría.
+3. **Decisión**: el investigador pasa a los agradecimientos con su conformidad.
+4. **Acuerdo de grupo**: a partir de entonces la autoría se discute al empezar cada proyecto y se registra con CRediT.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Enumera tres prácticas de investigación cuestionables que hayas observado o que podrían darse en tu campo.
+
+::: {.webex-solution boton="Ver solución"}
+Ejemplos: autoría regalada, informar solo de los análisis significativos, no publicar resultados negativos, citas a conveniencia o datos sin documentar. Piensa qué condiciones del grupo las facilitan.
+:::
+
+**Intermedio.** Haz el laboratorio y propón una medida para el aspecto peor valorado.
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo, para la comunicación de errores: dedicar cinco minutos de cada reunión a «lo que no salió bien» y agradecer explícitamente cada error comunicado.
+:::
+
+**Avanzado.** Redacta un acuerdo de grupo de una página con los cinco apartados del capítulo.
+
+::: {.webex-solution boton="Ver solución"}
+Debe ser concreto («la autoría se acuerda en la primera reunión del proyecto con CRediT»), breve y con fecha de revisión. Compártelo con el grupo para que lo modifique: un acuerdo impuesto no cambia la cultura.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-e11-tipo titulo="¿Falta grave o práctica cuestionable?" categorias="Falta grave|Práctica cuestionable"}
+- Inventar datos → Falta grave
+- Autoría regalada → Práctica cuestionable
+- Copiar texto ajeno sin citar → Falta grave
+- Informar solo de los análisis favorables → Práctica cuestionable
+- Modificar imágenes para cambiar un resultado → Falta grave
+:::
+
+::: {.clasificar #ia-e11-clima titulo="¿Favorece o erosiona el clima de integridad?" categorias="Favorece|Erosiona"}
+- Agradecer que alguien comunique un error → Favorece
+- Premiar solo el número de artículos → Erosiona
+- Revisar juntos los datos brutos → Favorece
+- Plazos imposibles antes de una convocatoria → Erosiona
+:::
+
+## Reto evaluable {#reto-e11}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 11 · Acuerdo de grupo
+1. Haz el laboratorio y anota los puntos débiles.
+2. Redacta un acuerdo de grupo de una página.
+3. Explica cómo lo revisarías con el equipo y cada cuánto.
+4. Reflexiona sobre una situación ética difícil que hayas vivido y cómo la abordarías ahora.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. La percepción compartida de cómo se apoyan las buenas prácticas es el clima de {{< fitb "integridad" ignorecase=true >}}
+2. La mayoría de los problemas cotidianos de integridad son faltas graves. {{< torf false >}}
+3. Antes y colaboradores encontraron que los investigadores ejemplares consideraban el liderazgo {{< mcq "irrelevante" "*esencial para la buena investigación" "un obstáculo" >}}
+4. Quien lidera y quien está en formación perciben siempre igual el clima. {{< torf false >}}
+5. Ante un error comunicado conviene {{< mcq "castigar para que no se repita" "*corregir y agradecer la comunicación" "ocultarlo" >}}
+6. Un acuerdo de grupo debe revisarse periódicamente. {{< torf true >}}
+7. La autoría regalada es una práctica cuestionable. {{< torf true >}}
+8. ¿Por qué no basta con un código de integridad?
+
+{{< longmcq "Porque los códigos no existen" "*Porque las prácticas cotidianas dependen de la cultura, las expectativas y el ejemplo del grupo" "Porque las faltas graves son frecuentes" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Cómo se valoran y apoyan las buenas prácticas.
+- Son prácticas cuestionables.
+- Expectativas, supervisión, ambiente.
+- Varía con el poder y la disciplina.
+- El castigo hace que se oculten.
+- Las personas y los proyectos cambian.
+- Atribuye autoría sin contribución.
+- La cultura pesa tanto como la norma.
+:::

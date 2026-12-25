@@ -1,0 +1,205 @@
+---
+engine: markdown
+---
+
+# Capítulo 14. Acreditaciones y evaluación de la carrera {#sec-cap14}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Conocer las principales evaluaciones de la carrera investigadora en España: acreditaciones y sexenios.
+- Entender la reforma de la evaluación de la investigación y el paso a los currículos narrativos.
+- Planificar las evidencias de la propia trayectoria con varios años de antelación.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Acreditación](92-glosario.qmd#gl-acreditacion) · [Sexenio](92-glosario.qmd#gl-sexenio) · [CV narrativo](92-glosario.qmd#gl-cv-narrativo) · [Reforma de la evaluación](92-glosario.qmd#gl-reforma) · [Manifiesto de Leiden](92-glosario.qmd#gl-leiden)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Moher, D.; Naudet, F.; Cristea, I. A.; Miedema, F.; Ioannidis, J. P. A.; Goodman, S. N. (2018). [Assessing scientists for hiring, promotion, and tenure](https://doi.org/10.1371/journal.pbio.2004089). *PLoS Biology*, 16(3), e2004089.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @hicks2015 — El Manifiesto de Leiden propone diez principios para usar los indicadores bibliométricos como apoyo, nunca como sustituto, del juicio experto.
+- @jimenez2003 — Estudio sobre cómo la evaluación de los sexenios por la CNEAI, desde 1989, se asoció con el crecimiento de la producción española en revistas internacionales.
+
+## 1. Las evaluaciones de la carrera en España
+
+::: {.callout-warning}
+## Comprueba siempre la convocatoria vigente
+Los criterios de la ANECA, de la CNEAI y de las agencias autonómicas cambian con frecuencia. Este capítulo describe la lógica general; los requisitos concretos están en los criterios publicados para cada campo y convocatoria.
+:::
+
+| Evaluación | Quién la hace | Qué valora | Para qué sirve |
+|---|---|---|---|
+| **Acreditación** (Profesor Permanente Laboral, Titular, Catedrático) | ANECA o agencias autonómicas | Investigación, docencia, transferencia y gestión, según el cuerpo | Requisito para concursar a plazas |
+| **Sexenio de investigación** | CNEAI (ANECA) | Las mejores aportaciones de un periodo de seis años | Complemento salarial y requisito para otras funciones |
+| **Sexenio de transferencia** | CNEAI (ANECA) | Actividad de transferencia e impacto social | Reconocimiento de la transferencia |
+| **Convocatorias de contratos y proyectos** | AEI, ISCIII, ERC y otras | Trayectoria y propuesta, cada vez más con CV narrativo | Financiación y estabilización |
+
+: Evaluaciones de la carrera investigadora {#tbl-e14-evaluaciones}
+
+@jimenez2003 mostraron que la introducción de los sexenios en 1989 coincidió con un fuerte crecimiento de la publicación española en revistas internacionales: los incentivos de evaluación orientan la conducta de los investigadores. Por eso importa *qué* se evalúa.
+
+## 2. La reforma de la evaluación
+
+@moher2018 revisaron los criterios con que se contrata y promociona al personal investigador y encontraron que primaban el número de publicaciones, el factor de impacto de las revistas y la financiación captada, mientras que apenas se valoraban la calidad metodológica, la reproducibilidad o la apertura. Propusieron premiar la publicación de todos los resultados, la ciencia abierta, la investigación transparente y las contribuciones diversas.
+
+En la misma línea, el **Manifiesto de Leiden** [@hicks2015] y la Declaración DORA piden no usar el factor de impacto para evaluar a personas, y la coalición europea CoARA promueve una evaluación cualitativa basada en el juicio de pares y apoyada en indicadores usados con responsabilidad. Una consecuencia práctica es la extensión del **CV narrativo**, que pide describir las contribuciones en varios ámbitos.
+
+```{dot}
+//| label: fig-e14-cv
+//| fig-cap: "Ámbitos habituales de un CV narrativo (inspirados en el modelo Résumé for Researchers)."
+//| fig-alt: "Una caja central, CV narrativo, conectada con cuatro cajas: contribución a la generación de conocimiento, al desarrollo de otras personas, a la comunidad investigadora y a la sociedad."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=10];
+  edge [color="#45433f", dir=none];
+  cv [label="CV narrativo", fillcolor="#fff7e0"];
+  a [label="Generación de\nconocimiento"]; b [label="Desarrollo de\notras personas"]; c [label="Comunidad\ninvestigadora"]; d [label="Sociedad"];
+  cv -> a; cv -> b; cv -> c; cv -> d;
+}
+```
+
+## Laboratorio: el equilibrio de tus evidencias {#lab-e14-cv}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · cálculo en tu navegador
+:::
+
+Cuenta las evidencias que podrías documentar en cada ámbito en los últimos cinco años (artículos, datos, software; tutorías, dirección de TFM y tesis; revisiones, comités, organización; divulgación, transferencia, asesoramiento).
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof c14a = rango("Generación de conocimiento", [0, 30], {value: 12})
+viewof c14b = rango("Desarrollo de otras personas", [0, 30], {value: 3})
+viewof c14c = rango("Comunidad investigadora", [0, 30], {value: 5})
+viewof c14d = rango("Sociedad", [0, 30], {value: 1})
+```
+
+```{ojs}
+//| echo: false
+{
+  const n = [["Generación de conocimiento", c14a], ["Desarrollo de otras personas", c14b], ["Comunidad investigadora", c14c], ["Sociedad", c14d]];
+  const tot = n.reduce((s, x) => s + x[1], 0);
+  const d = html`<div role="status"></div>`;
+  if (!tot) { d.innerHTML = "<p>Introduce tus evidencias.</p>"; return d; }
+  const W = 340, maxv = Math.max(...n.map(x => x[1]), 1);
+  const barras = n.map((x, i) => `<text x="0" y="${i * 34 + 16}" font-size="11" fill="#1f1e1c">${x[0]}</text>
+    <rect x="0" y="${i * 34 + 21}" width="${Math.max(2, x[1] / maxv * W)}" height="8" rx="4" fill="${x[1] / tot < 0.1 ? "#a52a1a" : "#1a4d8f"}"/>
+    <text x="${Math.max(2, x[1] / maxv * W) + 6}" y="${i * 34 + 29}" font-size="11" fill="#45433f">${x[1]}</text>`).join("");
+  const flojos = n.filter(x => x[1] / tot < 0.1).map(x => x[0].toLowerCase());
+  d.innerHTML = `<svg viewBox="0 0 ${W + 40} 140" width="100%" style="max-width:${W + 40}px" role="img" aria-label="Barras con el número de evidencias por ámbito: ${n.map(x => x[0] + " " + x[1]).join(", ")}.">${barras}</svg>
+    <p>${flojos.length ? "<span class='lab-mal'>Ámbitos con menos del 10 % de tus evidencias:</span> " + flojos.join(", ") + ". Planifica una o dos acciones al año en ellos y empieza a documentarlas ya." : "<span class='lab-bien'>Evidencias repartidas entre los cuatro ámbitos.</span> Ahora toca contarlas con su contexto y su impacto."}</p>`;
+  return d;
+}
+```
+:::
+
+## 3. Planificar con antelación
+
+- **Lee los criterios** de la acreditación o del sexenio al que aspiras con varios años de antelación y anota dónde estás y qué te falta.
+- **Mantén un registro** vivo de evidencias: aportaciones con su contexto, docencia con sus evaluaciones, tareas de comunidad, actividades de transferencia con sus resultados.
+- **Elige aportaciones de calidad**: en los sexenios se presentan unas pocas aportaciones; conviene que sean las mejores y que puedas justificar su relevancia.
+- **Usa los perfiles abiertos** (ORCID, repositorio institucional) para que las evidencias sean verificables.
+- **Pide revisión**: que una persona acreditada lea tu solicitud antes de enviarla.
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Prepararse para la acreditación a Profesor Titular
+Un profesor ayudante doctor quiere solicitar la acreditación dentro de tres años.
+
+1. **Diagnóstico**: compara su CV con los criterios vigentes de su campo y detecta que la investigación está bien cubierta, pero la docencia y la transferencia son escasas.
+2. **Plan**: coordinar una asignatura, participar en un proyecto de innovación docente, dirigir TFM y documentar una colaboración con una biblioteca pública.
+3. **Registro**: anota cada evidencia en una hoja con fecha, rol, resultado y enlace verificable.
+4. **Revisión**: un año antes de solicitarla, pide a una colega acreditada que revise el expediente.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Localiza los criterios vigentes de la acreditación o del sexenio que te interese y resume en cinco líneas qué valoran.
+
+::: {.webex-solution boton="Ver solución"}
+Busca en la web de la ANECA o de tu agencia autonómica el documento de criterios de tu campo y la fecha de su última actualización.
+:::
+
+**Intermedio.** Escribe un párrafo narrativo sobre tu contribución más importante: qué hiciste, por qué importa y qué efecto tuvo.
+
+::: {.webex-solution boton="Ver solución"}
+Evita los indicadores de la revista como argumento principal; explica la aportación, tu papel concreto y las evidencias de uso o influencia (citas en contexto, reutilización, cambios de práctica).
+:::
+
+**Avanzado.** Diseña tu plan de carrera a tres años con objetivos en los cuatro ámbitos del CV narrativo.
+
+::: {.webex-solution boton="Ver solución"}
+Cada objetivo debe tener una evidencia verificable y una fecha. Compáralo con los criterios de la evaluación a la que aspiras.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-e14-ambito titulo="¿En qué ámbito del CV narrativo va?" categorias="Conocimiento|Personas|Comunidad|Sociedad"}
+- Publicar un conjunto de datos reutilizado por otros grupos → Conocimiento
+- Dirigir una tesis doctoral → Personas
+- Revisar para revistas y formar parte de un comité científico → Comunidad
+- Asesorar a un ayuntamiento sobre su archivo → Sociedad
+:::
+
+::: {.ordenar #ia-e14-plan titulo="Ordena la preparación de una evaluación"}
+1. Leer los criterios vigentes
+2. Diagnosticar fortalezas y carencias
+3. Planificar acciones para las carencias
+4. Documentar las evidencias de forma verificable
+5. Pedir revisión antes de enviar
+:::
+
+## Reto evaluable {#reto-e14}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 14 · Tu hoja de ruta de evaluación
+1. Elige la próxima evaluación de tu carrera y resume sus criterios vigentes.
+2. Haz el diagnóstico de tus evidencias con el laboratorio.
+3. Escribe dos párrafos narrativos sobre tus contribuciones.
+4. Diseña un plan a tres años con acciones, evidencias y fechas.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. El reconocimiento de seis años de actividad investigadora se llama {{< fitb "sexenio" ignorecase=true >}}
+2. Los criterios de evaluación son estables y no cambian. {{< torf false >}}
+3. Moher y colaboradores encontraron que los criterios de promoción primaban {{< mcq "la reproducibilidad" "*el número de publicaciones y el factor de impacto" "la docencia" >}}
+4. El Manifiesto de Leiden pide usar los indicadores como apoyo del juicio experto. {{< torf true >}}
+5. Un CV narrativo describe contribuciones en {{< mcq "solo la investigación" "*varios ámbitos, incluidas las personas, la comunidad y la sociedad" "solo la docencia" >}}
+6. Los incentivos de evaluación influyen en la conducta de los investigadores. {{< torf true >}}
+7. Conviene preparar las evidencias el mes anterior a la solicitud. {{< torf false >}}
+8. ¿Qué convierte una actividad en una buena evidencia?
+
+{{< longmcq "Que sea numerosa" "*Que esté documentada de forma verificable, con tu papel y su efecto" "Que aparezca en una revista de alto factor de impacto" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Lo evalúa la CNEAI.
+- Cambian con frecuencia.
+- Y la financiación captada.
+- No como sustituto.
+- Generación de conocimiento, personas, comunidad y sociedad.
+- Como mostró el caso de los sexenios.
+- Mejor con años de antelación.
+- Rol, resultado y enlace.
+:::
